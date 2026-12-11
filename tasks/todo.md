@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** documentação e planejamento; implementação do produto não iniciada. T1–T9 permanecem pendentes até suas verificações. Este arquivo é a fonte única de estado.
+**Estado:** documentação e planejamento; implementação do produto não iniciada. T1–T8 permanecem pendentes. T9 foi concluída após verificação do push. Este arquivo é a fonte única de estado.
 
 1. [ ] **T1 — Definir formato e stack**
    - Aprovar efetivamente formato e stack para a demonstração; Python/stdlib + JSON é apenas alternativa.
@@ -66,9 +66,9 @@
     - **Dependências:** T5; também T7 e autorização se houver dados reais.
      - **Arquivos a criar/atualizar:** avaliação isolada a decidir; sem infraestrutura LLM aprovada.
 
-9. [ ] **T9 — Versionar e publicar documentação inicial**
+9. [x] **T9 — Versionar e publicar documentação inicial**
    - Preparar somente os arquivos autorizados, excluindo material didático de origem e arquivos locais/segredos.
    - Fazer commit e push normal para a branch correta, sem reescrever histórico.
-   - **Verificação esperada:** escopo staged revisado, commit criado e SHA da branch remota igual ao commit local.
+   - **Verificação:** escopo staged revisado; push confirmado em `main` e SHA remoto igual ao commit local.
    - **Dependências:** autorização explícita para publicação; independente de T1–T8.
    - **Arquivos a criar/atualizar:** metadados Git, `.gitignore` e este checklist.
