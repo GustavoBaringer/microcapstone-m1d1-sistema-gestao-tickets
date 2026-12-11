@@ -13,12 +13,13 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 - [Decisão técnica em Markdown](docs/decisao-tecnica.md) — documento decisório.
 - [Decisão técnica em PDF](docs/decisao-tecnica.pdf) — versão PDF do documento decisório.
 - [Arquitetura proposta](docs/arquitetura.md) — limites, fluxo lógico, dados, governança e evolução.
+- [Demonstração Web T2](web/README.md) — instalação, execução e verificações locais.
 - [Plano](tasks/plan.md) e [checklist](tasks/todo.md) — etapas futuras e estado.
 - [Instruções do trabalho](INSTRUCTIONS.md).
 
 ## Estado
 
-**Documentação e ferramenta de geração do PDF; implementação do produto não iniciada.** A stack aprovada para a demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. O próximo passo planejado é T2, o primeiro fluxo guiado; não há comandos de execução do produto ainda. A demonstração será local e determinística. Seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e implementação local da fatia T2; produto empresarial não implementado.** A demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. O fluxo T2 passou as verificações do implementador; a verificação independente ainda está pendente. T3–T8 permanecem pendentes. A demonstração é local e determinística; seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 

@@ -2,14 +2,14 @@
 
 ## Estado e escopo
 
-O estado atual é documentação e planejamento; nenhuma implementação foi iniciada. A recomendação empresarial de curto prazo é FAQ e fluxos por regras, caminho humano fácil e mensuração, usando capacidades existentes somente se adequadas. A demonstração acadêmica será local, determinística e sintética. Evidência funcional da demo não demonstra resultado empresarial.
+O estado atual inclui a implementação local da fatia T2; a verificação independente ainda está pendente. A recomendação empresarial de curto prazo é FAQ e fluxos por regras, caminho humano fácil e mensuração, usando capacidades existentes somente se adequadas. A demonstração acadêmica será local, determinística e sintética. Evidência funcional da demo não demonstra resultado empresarial.
 
-O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). As tarefas abaixo são futuras; descrevê-las aqui não significa execução. Não há estimativas de custo ou esforço enquanto faltam dados.
+O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). As tarefas pendentes descritas abaixo são futuras; descrevê-las aqui não significa execução. Não há estimativas de custo ou esforço enquanto faltam dados.
 
 ## Sequência proposta
 
 1. **T1 — Formato e stack (concluída):** formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
-2. **T2 — Primeiro fluxo:** implementar uma rota guiada determinística com conteúdo sintético versionado.
+2. **T2 — Primeiro fluxo (implementado; verificação independente pendente):** uma rota guiada determinística com conteúdo sintético versionado.
 3. **T3 — Humano e entradas inválidas:** demonstrar fallback explícito e tratar opções inválidas sem inventar envio de solicitação.
 4. **T4 — Temas e versionamento:** ampliar casos sintéticos, regras e ciclo de vigência/aprovação proposto.
 5. **T5 — Avaliação:** verificar rotas, fallbacks e uso de versão vigente em casos sintéticos.

@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** documentação e planejamento; implementação do produto não iniciada. T1 e T9 concluídas; T2–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** documentação e planejamento, com a fatia local T2 implementada. Verificações do implementador passaram; verificação independente pendente. T1, T2 e T9 concluídas; T3–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -9,13 +9,12 @@
    - **Dependências:** nenhuma.
    - **Arquivos atualizados:** `docs/arquitetura.md`.
 
-2. [ ] **T2 — Implementar primeiro fluxo guiado**
-   - Uma entrada/opção válida conduz deterministicamente à orientação sintética esperada.
-   - Orientação identifica fonte e versão vigentes.
-   - Nenhum dado ou integração real é necessário.
-   - **Verificação esperada:** definir uma verificação executável mínima após T1 e comparar caso sintético conhecido com rota, conteúdo, fonte e versão esperados; nenhum comando é presumido agora.
+2. [x] **T2 — Implementar primeiro fluxo guiado**
+   - Uma opção conduz deterministicamente à orientação sintética esperada, com fonte e versão identificadas.
+   - O fluxo não usa dados nem integrações reais; permite voltar e repetir, com operação por teclado.
+   - **Verificação:** `npm run verify` (typecheck/build, resultado informado pelo implementador) e `npm test` passaram; o teste também passou com CWD temporário sem `shots/` preexistente. Verificação independente ainda pendente.
    - **Dependências:** T1.
-   - **Arquivos a criar/atualizar:** código e casos sintéticos a definir após T1.
+   - **Arquivos criados/atualizados:** `web/src/`, `web/scripts/`, `web/package.json`, `web/package-lock.json`, `web/README.md`.
 
 3. [ ] **T3 — Implementar fallback e entradas inválidas**
    - Entrada inválida, regra ausente ou necessidade humana seguem fallback seguro.
@@ -63,7 +62,7 @@
    - Definir limites de custo/latência, fallback, supervisão e desligamento; dados reais requerem T7 e autorização separada.
    - **Verificação esperada:** decisão documentada de não avançar ou critérios acordados e verificados; ausência de falha observada não será tratada como prova de segurança.
     - **Dependências:** T5; também T7 e autorização se houver dados reais.
-     - **Arquivos a criar/atualizar:** avaliação isolada a decidir; sem infraestrutura LLM aprovada.
+    - **Arquivos a criar/atualizar:** avaliação isolada a decidir; sem infraestrutura LLM aprovada.
 
 9. [x] **T9 — Versionar e publicar documentação inicial**
    - Preparar somente os arquivos autorizados, excluindo material didático de origem e arquivos locais/segredos.
