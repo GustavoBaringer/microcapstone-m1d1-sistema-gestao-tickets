@@ -19,7 +19,7 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 
 ## Estado
 
-**Documentação, ferramenta de geração do PDF e implementação local da fatia T2; produto empresarial não implementado.** A demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. O fluxo T2 passou as verificações do implementador; a verificação independente ainda está pendente. T3–T8 permanecem pendentes. A demonstração é local e determinística; seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e implementação local da fatia T2; produto empresarial não implementado.** A demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. A validação independente identificou lacunas nos checks de FLOW-05/06; os checks foram fortalecidos e aguardam revalidação independente. T3–T8 permanecem pendentes; a publicação final de T2 também aguarda esse gate. A demonstração é local e determinística; seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 

@@ -1,18 +1,18 @@
 # Checklist de execução
 
-**Estado:** documentação e planejamento, com a fatia local T2 implementada. Verificações do implementador passaram; verificação independente pendente. T1, T2 e T9 concluídas; T3–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** documentação e planejamento, com a fatia local T2 implementada. A primeira validação independente apontou gaps em FLOW-05/06; checks corrigidos aguardam revalidação. T1, T2 e T9 concluídas; T3–T8 e T10 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
    - A escolha se aplica apenas à demonstração acadêmica, não à plataforma empresarial.
-   - **Verificação:** decisão aprovada e registrada em `docs/arquitetura.md`; nenhuma implementação foi iniciada.
+   - **Verificação:** decisão aprovada e registrada em `docs/arquitetura.md` antes do início da implementação T2.
    - **Dependências:** nenhuma.
    - **Arquivos atualizados:** `docs/arquitetura.md`.
 
 2. [x] **T2 — Implementar primeiro fluxo guiado**
    - Uma opção conduz deterministicamente à orientação sintética esperada, com fonte e versão identificadas.
    - O fluxo não usa dados nem integrações reais; permite voltar e repetir, com operação por teclado.
-   - **Verificação:** `npm run verify` (typecheck/build, resultado informado pelo implementador) e `npm test` passaram; o teste também passou com CWD temporário sem `shots/` preexistente. Verificação independente ainda pendente.
+   - **Verificação do implementador:** `npm run verify` (typecheck/build) e `npm test` passaram; o teste também passou com CWD temporário sem `shots/` preexistente. A primeira validação independente apontou gaps FLOW-05/06; checks corrigidos e testados localmente aguardam revalidação independente.
    - **Dependências:** T1.
    - **Arquivos criados/atualizados:** `web/src/`, `web/scripts/`, `web/package.json`, `web/package-lock.json`, `web/README.md`.
 
@@ -68,5 +68,12 @@
    - Preparar somente os arquivos autorizados, excluindo material didático de origem e arquivos locais/segredos.
    - Fazer commit e push normal para a branch correta, sem reescrever histórico.
    - **Verificação:** escopo staged revisado; push confirmado em `main` e SHA remoto igual ao commit local.
-   - **Dependências:** autorização explícita para publicação; independente de T1–T8.
-   - **Arquivos a criar/atualizar:** metadados Git, `.gitignore` e este checklist.
+    - **Dependências:** autorização explícita para publicação; independente de T1–T8.
+    - **Arquivos a criar/atualizar:** metadados Git, `.gitignore` e este checklist.
+
+10. [ ] **T10 — Publicar a entrega final T2**
+    - Aguardar PASS do verificador independente após as correções FLOW-05/06 e aprovação do gate de commit.
+    - Criar o commit de entrega e fazer push normal para `main`, sem force push.
+    - **Verificação esperada:** gate de commit aprovado e SHA remoto de `main` igual ao commit local após push.
+    - **Dependências:** revalidação independente PASS e gate do parent.
+    - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.

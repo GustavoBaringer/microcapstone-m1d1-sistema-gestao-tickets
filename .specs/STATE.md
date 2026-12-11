@@ -6,7 +6,7 @@
 
 ## Handoff
 
-- **T2 — Primeiro fluxo guiado:** implementado; FLOW-01..09 cobertos e aprovados nas verificações do implementador. Verificação independente pendente.
+- **T2 — Primeiro fluxo guiado:** implementação concluída. A primeira validação independente apontou gaps FLOW-05/06; checks corrigidos e testados pelo implementador aguardam revalidação independente.
 - Especificação: `.specs/features/t2-primeiro-fluxo/spec.md`.
 - Backlog canônico e status das tarefas: `tasks/todo.md`. Não duplicar aqui.
-- **Handoff:** fase concluída pelo implementador; próximo passo do produto é T3. Parent deve despachar verificador independente antes de considerar T2 validada externamente.
+- **Handoff:** revalidação independente dos checks corrigidos é o próximo gate; parent deve despachar o mesmo verificador antes de fechar T2 externamente. T3 é a próxima fase de produto depois desse gate; T10 registra a publicação final, ainda pendente.

@@ -30,6 +30,28 @@ async function tabTo(page, locator, description) {
   assert.fail(`Tab não alcançou ${description}`)
 }
 
+async function assertOnlyExpectedControls(page, buttonName) {
+  const interactive = page.locator(
+    'button, a, input, textarea, select, form, [role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]',
+  )
+  assert.equal(await interactive.count(), 2, "somente o link de início e o botão do fluxo")
+  assert.equal(await page.locator("button").count(), 1, "um botão nativo")
+  assert.equal(await page.getByRole("button", { name: buttonName }).count(), 1)
+  const homeLink = page.getByRole("link", { name: "Início da demonstração" })
+  assert.equal(await homeLink.count(), 1)
+  assert.equal(await homeLink.getAttribute("href"), "#inicio")
+}
+
+function isForbiddenBusinessRequest({ url, method, resourceType }, base) {
+  const requestUrl = new URL(url)
+  return (
+    requestUrl.origin !== base.origin ||
+    ["fetch", "xhr", "ping", "eventsource"].includes(resourceType) ||
+    method !== "GET" ||
+    requestUrl.pathname.startsWith("/api/")
+  )
+}
+
 try {
   mkdirSync(SHOTS_DIR, { recursive: true })
   const page = await browser.newPage()
@@ -38,12 +60,20 @@ try {
   })
   page.on("pageerror", (error) => failures.push(`pageerror: ${error.message}`))
   const requests = []
-  page.on("request", (request) => requests.push(request.url()))
+  const websockets = []
+  page.on("request", (request) =>
+    requests.push({
+      url: request.url(),
+      method: request.method(),
+      resourceType: request.resourceType(),
+    }),
+  )
+  page.on("websocket", (socket) => websockets.push(socket.url()))
   await page.goto(BASE_URL, { waitUntil: "networkidle" })
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `overflow em ${width}px`)
-    assert.equal(await page.getByRole("button", { name: "Como funciona a troca?" }).count(), 1)
+    await assertOnlyExpectedControls(page, "Como funciona a troca?")
     for (const text of notices) {
       const notice = page.getByText(text, { exact: true })
       assert.equal(await notice.count(), 1)
@@ -64,6 +94,7 @@ try {
     assert.equal(await source.isVisible(), true, `proveniência visível: ${text}`)
   }
   const back = page.getByRole("button", { name: "Voltar ao início" })
+  await assertOnlyExpectedControls(page, "Voltar ao início")
   assert.equal(await back.count(), 1)
   assert.equal(await page.locator("form,input,textarea,select").count(), 0)
   for (const width of [390, 768, 1440]) {
@@ -86,9 +117,50 @@ try {
   assert.equal(await page.getByText(answer, { exact: true }).count(), 1)
   assert.equal(await page.getByText(provenance[0], { exact: true }).isVisible(), true)
   assert.deepEqual(failures, [])
-  assert.equal(requests.filter((url) => new URL(url).origin !== new URL(BASE_URL).origin).length, 0)
+  const base = new URL(BASE_URL)
+  assert.equal(
+    isForbiddenBusinessRequest(
+      { url: new URL("/api/request", base).href, method: "GET", resourceType: "fetch" },
+      base,
+    ),
+    true,
+    "detector bloqueia GET /api/request na mesma origem",
+  )
+  const forbiddenRequests = requests.filter((request) => isForbiddenBusinessRequest(request, base))
+  assert.deepEqual(forbiddenRequests, [], "sem chamadas de negócio/backend, inclusive same-origin")
+  const nonViteWebsockets = websockets.filter((url) => {
+    const socket = new URL(url)
+    return socket.hostname !== base.hostname || socket.port !== base.port || socket.pathname !== "/"
+  })
+  assert.deepEqual(nonViteWebsockets, [], "somente WebSocket HMR do Vite na mesma origem")
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0)
   console.log("PASS: FLOW-01..09, inicial/resposta, teclado, reset/repetição, sem persistência/integração e 3 larguras.")
+
+  const probePolicy = {
+    source: "Fonte alternativa sintética de teste",
+    id: "POL-TROCA-PROBE",
+    version: "9.8.7",
+    response: "Resposta alternativa sintética servida somente ao teste de proveniência.",
+  }
+  const probePage = await browser.newPage()
+  let policyIntercepted = false
+  await probePage.route("**/src/data/exchange-policy.json*", async (route) => {
+    policyIntercepted = true
+    await route.fulfill({
+      contentType: "application/javascript",
+      body: `export default ${JSON.stringify(probePolicy)};`,
+    })
+  })
+  await probePage.goto(BASE_URL, { waitUntil: "networkidle" })
+  assert.equal(policyIntercepted, true, "o módulo JSON local foi interceptado na página isolada")
+  await probePage.getByRole("button", { name: "Como funciona a troca?" }).click()
+  for (const value of Object.values(probePolicy)) {
+    const rendered = probePage.getByText(value, { exact: true })
+    assert.equal(await rendered.count(), 1, `valor alternativo vindo do JSON interceptado: ${value}`)
+    assert.equal(await rendered.isVisible(), true, `valor alternativo visível: ${value}`)
+  }
+  assert.equal(await probePage.getByText(answer, { exact: true }).count(), 0, "a resposta não está hardcoded")
+  await probePage.close()
 } finally {
   await browser.close()
 }

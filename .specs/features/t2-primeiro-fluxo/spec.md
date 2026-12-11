@@ -69,7 +69,7 @@ A demonstração acadêmica precisa mostrar uma opção guiada que leva a uma or
 | FLOW-08 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
 | FLOW-09 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
 
-**Coverage:** 9 requirements; 9 mapped to T2; 0 unmapped. All nine are covered by `web/scripts/check-flow.mjs` and passed the implementer's checks. Independent verification remains pending; these statuses are not an independent review.
+**Coverage:** 9 requirements; 9 mapped to T2; 0 unmapped. All nine are covered by `web/scripts/check-flow.mjs` and passed the implementer's checks. The first independent validation identified FLOW-05/06 gaps; strengthened checks now await independent revalidation. These statuses are not an independent review.
 
 ## Success Criteria
 
