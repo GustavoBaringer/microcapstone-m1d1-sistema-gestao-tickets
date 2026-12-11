@@ -1,0 +1,13 @@
+# Material didático de origem; direitos de redistribuição não confirmados.
+/Projeto Prático - M1D1.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Ambientes e segredos locais
+.venv/
+venv/
+.env
+.env.*
+!.env.example

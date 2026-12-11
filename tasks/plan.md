@@ -1,0 +1,31 @@
+# Plano de trabalho
+
+## Estado e escopo
+
+O estado atual é documentação e planejamento; nenhuma implementação foi iniciada. A recomendação empresarial de curto prazo é FAQ e fluxos por regras, caminho humano fácil e mensuração, usando capacidades existentes somente se adequadas. A demonstração acadêmica será local, determinística e sintética. Evidência funcional da demo não demonstra resultado empresarial.
+
+O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). As tarefas abaixo são futuras; descrevê-las aqui não significa execução. Não há estimativas de custo ou esforço enquanto faltam dados.
+
+## Sequência proposta
+
+1. **T1 — Formato e stack:** aprovar formato e stack da demonstração. Python/stdlib + JSON é alternativa mínima, não decisão aprovada. Enquanto a escolha estiver pendente, T1 permanece aberta e T2 não começa.
+2. **T2 — Primeiro fluxo:** implementar uma rota guiada determinística com conteúdo sintético versionado.
+3. **T3 — Humano e entradas inválidas:** demonstrar fallback explícito e tratar opções inválidas sem inventar envio de solicitação.
+4. **T4 — Temas e versionamento:** ampliar casos sintéticos, regras e ciclo de vigência/aprovação proposto.
+5. **T5 — Avaliação:** verificar rotas, fallbacks e uso de versão vigente em casos sintéticos.
+6. **T6 — Reprodutibilidade:** documentar e verificar como reproduzir a demonstração e seus resultados.
+7. **T7 — Desenho de piloto real:** levantar gargalo, baseline, canais, plataforma, políticas, autorização de dados, custos e responsáveis antes de propor piloto. Pode ocorrer em paralelo à demo; não é requisito para concluí-la.
+8. **T8 — Avaliação opcional de LLM:** somente após T5 e evidência que justifique comparação. Se usar dados reais, depende também de T7 e das autorizações necessárias. Não implica adotar LLM.
+
+## Gates e riscos
+
+- Após **T3**, conferir que toda rota não resolvida chega a fallback e que o aviso da simulação não sugere criação de chamado.
+- Após **T6**, confirmar que a demo é reproduzível e que resultados estão rotulados como funcionais/sintéticos, sem alegações de ROI ou prontidão empresarial.
+- **T7** só avança para piloto com baseline, definições de métricas, autorização, canal e responsáveis confirmados.
+- **T8** exige benchmark comum contra regras e revisão humana, controles de segurança, limites acordados de custo/latência, fallback e desligamento testado. Testes sintéticos não liberam dados reais.
+
+Riscos iniciais: informações ou políticas desatualizadas; fallback inacessível; métricas que confundam resposta com resolução; exposição de dados; e extrapolação da demo para desempenho empresarial. A mitigação depende de revisão, versionamento, validação de rota, minimização de dados e gates acima.
+
+## Artefatos futuros
+
+Os arquivos de implementação e teste ainda não existem e não são criados por este plano. T1 decide quais serão necessários. Não há plataforma, integração ou infraestrutura empresarial aprovada.

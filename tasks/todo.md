@@ -1,0 +1,74 @@
+# Checklist de execução
+
+**Estado:** documentação e planejamento; implementação do produto não iniciada. T1–T9 permanecem pendentes até suas verificações. Este arquivo é a fonte única de estado.
+
+1. [ ] **T1 — Definir formato e stack**
+   - Aprovar efetivamente formato e stack para a demonstração; Python/stdlib + JSON é apenas alternativa.
+   - Confirmar que a escolha atende ao escopo local, determinístico e sintético.
+   - Enquanto a escolha estiver pendente, T1 permanece aberta e T2 não começa.
+   - **Verificação esperada:** formato e stack aprovados e registrados; não há comando de implementação ainda.
+   - **Dependências:** nenhuma.
+   - **Arquivos a criar/atualizar:** atualizar a decisão de stack em `docs/arquitetura.md`; instruções futuras de execução após a escolha.
+
+2. [ ] **T2 — Implementar primeiro fluxo guiado**
+   - Uma entrada/opção válida conduz deterministicamente à orientação sintética esperada.
+   - Orientação identifica fonte e versão vigentes.
+   - Nenhum dado ou integração real é necessário.
+   - **Verificação esperada:** definir uma verificação executável mínima após T1 e comparar caso sintético conhecido com rota, conteúdo, fonte e versão esperados; nenhum comando é presumido agora.
+   - **Dependências:** T1.
+   - **Arquivos a criar/atualizar:** código e casos sintéticos a definir após T1.
+
+3. [ ] **T3 — Implementar fallback e entradas inválidas**
+   - Entrada inválida, regra ausente ou necessidade humana seguem fallback seguro.
+   - Mensagem de encaminhamento informa: “Esta é uma simulação. Nenhuma solicitação foi enviada.”
+   - Não afirmar consulta de pedido, ação financeira ou criação de chamado.
+   - **Verificação esperada:** casos válidos e inválidos confirmam rota; fallback não simula operação real.
+   - **Dependências:** T2.
+    - **Arquivos a criar/atualizar:** código e casos sintéticos a definir após T1.
+
+4. [ ] **T4 — Ampliar temas e versionamento**
+   - Adicionar temas somente com conteúdo sintético, fonte identificada e versão.
+   - Bloquear conteúdo vencido, revogado ou contraditório.
+   - Documentar transições propostas de revisão, aprovação e ativação.
+   - **Verificação esperada:** casos sintéticos cobrem versão vigente e conteúdo inelegível; nenhum rollback reativa política revogada.
+   - **Dependências:** T2 e T3.
+    - **Arquivos a criar/atualizar:** dados sintéticos e testes a definir após T1.
+
+5. [ ] **T5 — Avaliar comportamento da demo**
+   - Medir casos com rota esperada / total.
+   - Medir fallbacks corretos / casos que exigem fallback.
+   - Medir orientações em versão vigente / orientações totais.
+    - **Verificação esperada:** resultados reproduzíveis nos casos sintéticos; uma alteração proposital de rota esperada faz a verificação falhar; eventos não contêm texto livre ou dados pessoais. Apresentar métricas como funcionais, não empresariais.
+   - **Dependências:** T2, T3 e T4.
+    - **Arquivos a criar/atualizar:** relatório ou saída de avaliação a definir após T1.
+
+6. [ ] **T6 — Tornar a demo reproduzível**
+   - Registrar pré-requisitos e passos de execução após stack definida.
+   - Registrar como executar a verificação e interpretar seus limites.
+   - Distinguir claramente funcionamento sintético de hipótese de negócio.
+   - **Verificação esperada:** outra pessoa reproduz a execução e os resultados documentados.
+   - **Dependências:** T1 a T5.
+    - **Arquivos a criar/atualizar:** instruções de execução e testes a definir após T1.
+
+7. [ ] **T7 — Desenhar eventual piloto empresarial**
+   - Levantar gargalo, plataforma/canais, políticas, baseline, orçamento e responsáveis; nenhum desses dados está confirmado.
+   - Definir primeira resposta útil, resolução/recontato com janela, satisfação e taxa de resposta, custo total por resolução incluindo humanos.
+   - Confirmar autorização, finalidade, acesso, retenção e descarte antes de dados reais.
+   - **Verificação esperada:** proposta de piloto com baseline e comparação equivalente, riscos e critérios de interrupção aprovados pelos responsáveis.
+   - **Dependências:** levantamento empresarial; pode ocorrer em paralelo à demo e não bloqueia sua conclusão.
+    - **Arquivos a criar/atualizar:** plano de piloto e avaliação de dados a definir; nenhum dado real autorizado por este checklist.
+
+8. [ ] **T8 — Avaliar LLM opcionalmente**
+   - Só propor se evidência justificar comparação com regras; manter desativada por padrão.
+   - Comparar em benchmark comum com revisão humana e investigar falhas críticas de segurança.
+   - Definir limites de custo/latência, fallback, supervisão e desligamento; dados reais requerem T7 e autorização separada.
+   - **Verificação esperada:** decisão documentada de não avançar ou critérios acordados e verificados; ausência de falha observada não será tratada como prova de segurança.
+    - **Dependências:** T5; também T7 e autorização se houver dados reais.
+     - **Arquivos a criar/atualizar:** avaliação isolada a decidir; sem infraestrutura LLM aprovada.
+
+9. [ ] **T9 — Versionar e publicar documentação inicial**
+   - Preparar somente os arquivos autorizados, excluindo material didático de origem e arquivos locais/segredos.
+   - Fazer commit e push normal para a branch correta, sem reescrever histórico.
+   - **Verificação esperada:** escopo staged revisado, commit criado e SHA da branch remota igual ao commit local.
+   - **Dependências:** autorização explícita para publicação; independente de T1–T8.
+   - **Arquivos a criar/atualizar:** metadados Git, `.gitignore` e este checklist.
