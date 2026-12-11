@@ -18,7 +18,7 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 
 ## Estado
 
-**Documentação e ferramenta de geração do PDF; implementação do produto não iniciada.** Qualquer demonstração futura será local, determinística e baseada somente em casos sintéticos. Resultado funcional da demonstração não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção. Não há instruções de execução do produto até a stack ser decidida.
+**Documentação e ferramenta de geração do PDF; implementação do produto não iniciada.** A stack aprovada para a demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. O próximo passo planejado é T2, o primeiro fluxo guiado; não há comandos de execução do produto ainda. A demonstração será local e determinística. Seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 

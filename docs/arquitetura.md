@@ -9,6 +9,12 @@ Esta arquitetura registra uma direção para trabalho futuro; não descreve um s
 
 O aviso exibido quando a demonstração simular encaminhamento é: **“Esta é uma simulação. Nenhuma solicitação foi enviada.”** Pedidos reais, consulta de status e outras ações exigiriam API autenticada e aprovada, fora do MVP. Não haverá ação financeira nem agente autônomo.
 
+## Stack aprovada para a demonstração
+
+O formato acadêmico aprovado é uma aplicação Web simples com React, TypeScript, Vite e Tailwind; as políticas serão sintéticas em JSON. O MVP não terá backend, banco de dados ou LLM. Nenhuma versão de ferramenta ou dependência adicional está fixada aqui.
+
+Essa decisão vale somente para a demonstração acadêmica: não aprova plataforma nem stack empresarial. A interface no cliente não é uma fronteira de segurança para uso em produção. Nenhum dado real ou ação de cliente será habilitado por esta escolha.
+
 ## Visão lógica
 
 Os blocos abaixo são responsabilidades lógicas, não serviços ou componentes já implementados:
@@ -31,7 +37,7 @@ O fluxo é: receber uma opção, validá-la, aplicar uma regra explícita e enca
 
 ## Dados e rastreabilidade
 
-Para a demonstração, os registros propostos são arquivos ou estruturas simples, ainda não escolhidos:
+Para a demonstração, regras e conteúdo sintéticos serão representados em JSON:
 
 - **Conteúdo:** identificador, versão, tema, resposta, fonte, situação e vigência. Ser interno e aprovado não significa automaticamente estar autorizado para exibição pública.
 - **Regra:** identificador, opção, destino e fallback.
@@ -64,4 +70,4 @@ Antes de qualquer piloto generativo: comparar com regras e revisão humana em be
 
 ## Decisões pendentes
 
-Não há dados sobre gargalo operacional, orçamento, plataforma disponível, políticas, dados rotulados ou canais autorizados. A adequação de qualquer plataforma existente depende de levantamento. A stack acadêmica também não foi aprovada: CLI em Python com biblioteca padrão e JSON é uma alternativa mínima a avaliar; uma interface web só deve ser escolhida se houver requisito. Não selecionar stack empresarial a partir da demonstração.
+Não há dados sobre gargalo operacional, orçamento, plataforma disponível, políticas, dados rotulados ou canais autorizados. A adequação de qualquer plataforma existente depende de levantamento. A stack empresarial permanece desconhecida; a escolha React/TypeScript/Vite/Tailwind e JSON não deve ser extrapolada da demonstração.

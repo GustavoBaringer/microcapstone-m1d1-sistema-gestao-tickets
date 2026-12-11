@@ -1,14 +1,13 @@
 # Checklist de execução
 
-**Estado:** documentação e planejamento; implementação do produto não iniciada. T1–T8 permanecem pendentes. T9 foi concluída após verificação do push. Este arquivo é a fonte única de estado.
+**Estado:** documentação e planejamento; implementação do produto não iniciada. T1 e T9 concluídas; T2–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
-1. [ ] **T1 — Definir formato e stack**
-   - Aprovar efetivamente formato e stack para a demonstração; Python/stdlib + JSON é apenas alternativa.
-   - Confirmar que a escolha atende ao escopo local, determinístico e sintético.
-   - Enquanto a escolha estiver pendente, T1 permanece aberta e T2 não começa.
-   - **Verificação esperada:** formato e stack aprovados e registrados; não há comando de implementação ainda.
+1. [x] **T1 — Definir formato e stack**
+   - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
+   - A escolha se aplica apenas à demonstração acadêmica, não à plataforma empresarial.
+   - **Verificação:** decisão aprovada e registrada em `docs/arquitetura.md`; nenhuma implementação foi iniciada.
    - **Dependências:** nenhuma.
-   - **Arquivos a criar/atualizar:** atualizar a decisão de stack em `docs/arquitetura.md`; instruções futuras de execução após a escolha.
+   - **Arquivos atualizados:** `docs/arquitetura.md`.
 
 2. [ ] **T2 — Implementar primeiro fluxo guiado**
    - Uma entrada/opção válida conduz deterministicamente à orientação sintética esperada.
@@ -24,7 +23,7 @@
    - Não afirmar consulta de pedido, ação financeira ou criação de chamado.
    - **Verificação esperada:** casos válidos e inválidos confirmam rota; fallback não simula operação real.
    - **Dependências:** T2.
-    - **Arquivos a criar/atualizar:** código e casos sintéticos a definir após T1.
+    - **Arquivos a criar/atualizar:** código e casos sintéticos futuros; não criados nesta etapa.
 
 4. [ ] **T4 — Ampliar temas e versionamento**
    - Adicionar temas somente com conteúdo sintético, fonte identificada e versão.

@@ -8,7 +8,7 @@ O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). 
 
 ## Sequência proposta
 
-1. **T1 — Formato e stack:** aprovar formato e stack da demonstração. Python/stdlib + JSON é alternativa mínima, não decisão aprovada. Enquanto a escolha estiver pendente, T1 permanece aberta e T2 não começa.
+1. **T1 — Formato e stack (concluída):** formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
 2. **T2 — Primeiro fluxo:** implementar uma rota guiada determinística com conteúdo sintético versionado.
 3. **T3 — Humano e entradas inválidas:** demonstrar fallback explícito e tratar opções inválidas sem inventar envio de solicitação.
 4. **T4 — Temas e versionamento:** ampliar casos sintéticos, regras e ciclo de vigência/aprovação proposto.
@@ -28,4 +28,4 @@ Riscos iniciais: informações ou políticas desatualizadas; fallback inacessív
 
 ## Artefatos futuros
 
-Os arquivos de implementação e teste ainda não existem e não são criados por este plano. T1 decide quais serão necessários. Não há plataforma, integração ou infraestrutura empresarial aprovada.
+Os arquivos de implementação e teste ainda não existem e não são criados por este plano. T2 é o próximo passo de implementação; nenhuma implementação foi iniciada. Não há plataforma, integração ou infraestrutura empresarial aprovada.
