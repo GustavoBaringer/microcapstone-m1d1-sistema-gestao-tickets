@@ -59,17 +59,17 @@ A demonstração acadêmica precisa mostrar uma opção guiada que leva a uma or
 
 | Requirement ID | Story | Phase | Status |
 |---|---|---|---|
-| FLOW-01 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-02 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-03 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-04 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-05 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-06 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-07 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-08 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
-| FLOW-09 | P1: Consultar orientação fictícia de troca | Implemented | Verified (implementer) |
+| FLOW-01 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-02 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-03 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-04 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-05 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-06 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-07 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-08 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
+| FLOW-09 | P1: Consultar orientação fictícia de troca | Implemented | Verified (independent) |
 
-**Coverage:** 9 requirements; 9 mapped to T2; 0 unmapped. All nine are covered by `web/scripts/check-flow.mjs` and passed the implementer's checks. The first independent validation identified FLOW-05/06 gaps; strengthened checks now await independent revalidation. These statuses are not an independent review.
+**Coverage:** 9 requirements; 9 mapped to T2; 0 unmapped. All nine passed independent validation; see `.specs/features/t2-primeiro-fluxo/validation.md` for evidence and mutation results.
 
 ## Success Criteria
 
@@ -80,4 +80,4 @@ A demonstração acadêmica precisa mostrar uma opção guiada que leva a uma or
 
 ## Verification
 
-O implementador executou `npm run verify` (typecheck e build) e `npm test`. O teste Playwright-core afirma conteúdo e metadados JSON literais, visibilidade da resposta/proveniência/avisos, reset e repetição, percurso por Tab com ativação Enter/Space, ausência de formulários, erros no console, chamadas externas e armazenamento, e layout sem overflow em 390/768/1440 px. Não adicionar framework de teste por esta especificação. Evidência funcional e sintética não demonstra resultado empresarial. Verificação independente ainda pendente.
+O implementador executou `npm run verify` (typecheck e build) e `npm test`. O teste Playwright-core afirma conteúdo e metadados JSON literais, visibilidade da resposta/proveniência/avisos, reset e repetição, percurso por Tab com ativação Enter/Space, ausência de formulários, erros no console, chamadas externas e armazenamento, e layout sem overflow em 390/768/1440 px. A validação independente passou os nove critérios e matou cinco mutantes; detalhes em `.specs/features/t2-primeiro-fluxo/validation.md`. Não adicionar framework de teste por esta especificação. Evidência funcional e sintética não demonstra resultado empresarial.
