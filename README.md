@@ -20,7 +20,7 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 
 ## Estado
 
-**Documentação, ferramenta de geração do PDF e implementação local da fatia T2; produto empresarial não implementado.** A demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. A validação independente passou os 9 critérios e matou os 5 mutantes; T3–T8 continuam pendentes e a publicação final T2 aguarda confirmação de push. A demonstração é local e determinística; seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2 implementada e publicada; produto empresarial não implementado.** A demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. A validação independente passou os 9 critérios e matou os 5 mutantes; T3–T8 permanecem pendentes. A demonstração é local e determinística; seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 

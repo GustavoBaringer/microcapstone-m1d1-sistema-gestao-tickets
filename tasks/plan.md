@@ -2,7 +2,7 @@
 
 ## Estado e escopo
 
-O estado atual inclui a implementação local da fatia T2, com validação independente PASS (9/9 critérios, 5/5 mutantes mortos; [relatório](../.specs/features/t2-primeiro-fluxo/validation.md)). A recomendação empresarial de curto prazo é FAQ e fluxos por regras, caminho humano fácil e mensuração, usando capacidades existentes somente se adequadas. A demonstração acadêmica será local, determinística e sintética. Evidência funcional da demo não demonstra resultado empresarial.
+O estado atual inclui a implementação e publicação da fatia T2, com validação independente PASS (9/9 critérios, 5/5 mutantes mortos; [relatório](../.specs/features/t2-primeiro-fluxo/validation.md)). A recomendação empresarial de curto prazo é FAQ e fluxos por regras, caminho humano fácil e mensuração, usando capacidades existentes somente se adequadas. A demonstração acadêmica será local, determinística e sintética. Evidência funcional da demo não demonstra resultado empresarial.
 
 O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). As tarefas pendentes descritas abaixo são futuras; descrevê-las aqui não significa execução. Não há estimativas de custo ou esforço enquanto faltam dados.
 

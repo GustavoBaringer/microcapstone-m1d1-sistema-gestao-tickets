@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** documentação e planejamento, com T2 implementada e validada independentemente (9/9 critérios; 5/5 mutantes mortos). T1, T2 e T9 concluídas; T3–T8 e T10 permanecem pendentes. T10 aguarda confirmação de publicação. Este arquivo é a fonte única de estado.
+**Estado:** documentação e planejamento, com T2 implementada, validada independentemente (9/9 critérios; 5/5 mutantes mortos) e publicada. T1, T2, T9 e T10 concluídas; T3–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -71,8 +71,8 @@
     - **Dependências:** autorização explícita para publicação; independente de T1–T8.
     - **Arquivos a criar/atualizar:** metadados Git, `.gitignore` e este checklist.
 
-10. [ ] **T10 — Publicar a entrega final T2**
+10. [x] **T10 — Publicar a entrega final T2**
     - Com verificador independente PASS e gate de estado aprovados, criar o commit de entrega e fazer push normal para `main`, sem force push.
-    - **Verificação esperada:** gate de commit aprovado e SHA remoto de `main` igual ao commit local após push.
-    - **Dependências:** verificação independente PASS e gate de estado do parent concluídos; falta confirmar commit/push final.
+    - **Verificação:** gate de estado aprovado; push normal para `main` confirmado com SHA remoto igual ao commit local.
+    - **Dependências:** validação independente e gate de estado aprovados.
     - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.
