@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos). T1–T4, T9 e T10 concluídas; T11 é a publicação T3/T4 pendente; T5–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos). T1–T4 e T9–T11 concluídas; T5–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -76,7 +76,7 @@
      - **Dependências:** validação independente e gate de estado aprovados.
      - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.
 
-11. [ ] **T11 — Publicar T3 e T4 validadas**
+11. [x] **T11 — Publicar T3 e T4 validadas**
     - Publicar os commits locais pendentes de T3 e T4 por push normal para `main`, sem reescrever histórico.
-    - **Critérios de aceite:** validação independente PASS e gate de estado aprovado antes da publicação; push confirmado e SHA remoto igual ao SHA final local.
+    - **Verificação:** validação independente PASS e gate de estado aprovado antes da publicação; push normal confirmado, `origin/main` igual ao SHA final local.
     - **Dependências:** T3 e T4 validadas independentemente; autorização de publicação concedida para este release.

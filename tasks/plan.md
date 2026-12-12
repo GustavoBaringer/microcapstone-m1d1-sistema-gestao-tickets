@@ -28,4 +28,4 @@ Riscos iniciais: informações ou políticas desatualizadas; fallback inacessív
 
 ## Artefatos futuros
 
-A implementação da demonstração T2–T4 está em `web/`: UI em `web/src/App.tsx`, catálogo e registro em `web/src/data/`, e resolver em `web/src/lib/`. A documentação do catálogo e do rollback está em `docs/ciclo-de-politicas.md`. T4 passou validação independente; sua publicação T3/T4 está pendente da T11. T5 é a próxima etapa funcional planejada, ainda não iniciada; T6–T8 permanecem futuras. A plataforma empresarial continua desconhecida, sem integração ou infraestrutura aprovada.
+A implementação da demonstração T2–T4 está em `web/`: UI em `web/src/App.tsx`, catálogo e registro em `web/src/data/`, e resolver em `web/src/lib/`. A documentação do catálogo e do rollback está em `docs/ciclo-de-politicas.md`. T3/T4 passaram validação independente e foram publicadas em `main` pela T11. T5 é a próxima etapa funcional planejada, ainda não iniciada; T6–T8 permanecem futuras. A plataforma empresarial continua desconhecida, sem integração ou infraestrutura aprovada.

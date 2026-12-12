@@ -25,7 +25,7 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 
 ## Estado
 
-**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2/T3/T4 implementada; produto empresarial não implementado.** T3 passou validação independente (12/12 critérios; 3/3 mutantes mortos); T4 passou validação independente (23/23 critérios; 6/6 mutantes mortos; [relatório](.specs/features/t4-politicas/validation.md)). A publicação T3/T4 está registrada como próxima tarefa; T5–T8 permanecem pendentes. A demonstração é Web local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2/T3/T4 implementada; produto empresarial não implementado.** T3 passou validação independente (12/12 critérios; 3/3 mutantes mortos); T4 passou validação independente (23/23 critérios; 6/6 mutantes mortos; [relatório](.specs/features/t4-politicas/validation.md)). T3/T4 foram publicadas em `main`; T5–T8 permanecem pendentes. A demonstração é Web local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 
