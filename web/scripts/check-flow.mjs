@@ -30,16 +30,41 @@ async function tabTo(page, locator, description) {
   assert.fail(`Tab não alcançou ${description}`)
 }
 
-async function assertOnlyExpectedControls(page, buttonName) {
+async function assertOnlyExpectedControls(page, buttonNames) {
   const interactive = page.locator(
     'button, a, input, textarea, select, form, [role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]',
   )
-  assert.equal(await interactive.count(), 2, "somente o link de início e o botão do fluxo")
-  assert.equal(await page.locator("button").count(), 1, "um botão nativo")
-  assert.equal(await page.getByRole("button", { name: buttonName }).count(), 1)
+  assert.equal(await interactive.count(), buttonNames.length + 1, "somente link de início e ações permitidas")
+  assert.equal(await page.locator("button").count(), buttonNames.length, "somente botões nativos previstos")
+  for (const name of buttonNames) assert.equal(await page.getByRole("button", { name }).count(), 1, `ação permitida: ${name}`)
   const homeLink = page.getByRole("link", { name: "Início da demonstração" })
   assert.equal(await homeLink.count(), 1)
   assert.equal(await homeLink.getAttribute("href"), "#inicio")
+}
+
+async function assertNotices(page) {
+  for (const text of notices) {
+    const notice = page.getByText(text, { exact: true })
+    assert.equal(await notice.count(), 1, `uma ocorrência do aviso: ${text}`)
+    assert.equal(await notice.isVisible(), true, `aviso visível: ${text}`)
+  }
+}
+
+async function assertStart(page) {
+  await assertOnlyExpectedControls(page, ["Como funciona a troca?", "Falar com uma pessoa"])
+  await assertNotices(page)
+  assert.equal(await page.getByText(answer, { exact: true }).count(), 0)
+  assert.equal(await page.getByRole("heading", { name: "Atendimento humano simulado", exact: true }).count(), 0)
+  assert.equal(await page.locator("form,input,textarea,select").count(), 0)
+}
+
+async function assertHuman(page) {
+  assert.equal(await page.getByRole("heading", { name: "Atendimento humano simulado", exact: true }).count(), 1)
+  assert.equal(await page.getByText("Em uma operação real, este caso seria direcionado ao suporte humano.", { exact: true }).count(), 1)
+  await assertOnlyExpectedControls(page, ["Voltar ao início"])
+  await assertNotices(page)
+  assert.equal(await page.getByText(answer, { exact: true }).count(), 0)
+  assert.equal(await page.locator("form,input,textarea,select").count(), 0)
 }
 
 function isForbiddenBusinessRequest({ url, method, resourceType }, base) {
@@ -73,15 +98,27 @@ try {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `overflow em ${width}px`)
-    await assertOnlyExpectedControls(page, "Como funciona a troca?")
-    for (const text of notices) {
-      const notice = page.getByText(text, { exact: true })
-      assert.equal(await notice.count(), 1)
-      assert.equal(await notice.isVisible(), true, `aviso visível: ${text}`)
-    }
-    assert.equal(await page.locator("form,input,textarea,select").count(), 0)
+    await assertStart(page)
     await page.screenshot({ path: path.join(SHOTS_DIR, `initial-${width}.png`), fullPage: true })
   }
+
+  // HUMAN from initial: use the second native action by keyboard.
+  await tabTo(page, page.getByRole("button", { name: "Falar com uma pessoa" }), "encaminhamento humano inicial")
+  await page.keyboard.press("Enter")
+  await assertHuman(page)
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `overflow humano inicial em ${width}px`)
+    await assertHuman(page)
+    await page.screenshot({ path: path.join(SHOTS_DIR, `human-${width}.png`), fullPage: true })
+  }
+  const humanBack = page.getByRole("button", { name: "Voltar ao início" })
+  await tabTo(page, humanBack, "retorno do estado humano")
+  await page.keyboard.press("Space")
+  await assertStart(page)
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Como funciona a troca?→")
+
+  // Exchange remains driven by the local policy JSON.
   const start = page.getByRole("button", { name: "Como funciona a troca?" })
   await tabTo(page, start, "o botão inicial")
   await page.keyboard.press("Enter")
@@ -94,8 +131,8 @@ try {
     assert.equal(await source.isVisible(), true, `proveniência visível: ${text}`)
   }
   const back = page.getByRole("button", { name: "Voltar ao início" })
-  await assertOnlyExpectedControls(page, "Voltar ao início")
-  assert.equal(await back.count(), 1)
+  await assertOnlyExpectedControls(page, ["Voltar ao início", "Falar com uma pessoa"])
+  await assertNotices(page)
   assert.equal(await page.locator("form,input,textarea,select").count(), 0)
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
@@ -110,12 +147,23 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 })
   await tabTo(page, back, "o botão de retorno")
   await page.keyboard.press("Space")
-  assert.equal(await page.getByText(answer, { exact: true }).count(), 0)
-  assert.equal(await page.getByRole("button", { name: "Como funciona a troca?" }).count(), 1)
+  await assertStart(page)
   assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Como funciona a troca?→")
   await page.keyboard.press("Enter")
   assert.equal(await page.getByText(answer, { exact: true }).count(), 1)
   assert.equal(await page.getByText(provenance[0], { exact: true }).isVisible(), true)
+
+  // HUMAN from the T2 answer: the human state must expose only its reset action.
+  await tabTo(page, page.getByRole("button", { name: "Falar com uma pessoa" }), "encaminhamento humano após orientação")
+  await page.keyboard.press("Space")
+  await assertHuman(page)
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Atendimento humano simulado")
+  await tabTo(page, page.getByRole("button", { name: "Voltar ao início" }), "retorno humano após orientação")
+  await page.keyboard.press("Enter")
+  await assertStart(page)
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Como funciona a troca?→")
+  await page.keyboard.press("Enter")
+  assert.equal(await page.getByText(answer, { exact: true }).count(), 1, "o fluxo de troca pode ser repetido após o fallback")
   assert.deepEqual(failures, [])
   const base = new URL(BASE_URL)
   assert.equal(
@@ -134,7 +182,7 @@ try {
   })
   assert.deepEqual(nonViteWebsockets, [], "somente WebSocket HMR do Vite na mesma origem")
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0)
-  console.log("PASS: FLOW-01..09, inicial/resposta, teclado, reset/repetição, sem persistência/integração e 3 larguras.")
+  console.log("PASS: FLOW-01..09 e FALLBACK-01..12; 3 estados, teclado, reset/repetição, sem persistência/integração e 3 larguras.")
 
   const probePolicy = {
     source: "Fonte alternativa sintética de teste",

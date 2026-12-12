@@ -14,13 +14,14 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 - [Decisão técnica em PDF](docs/decisao-tecnica.pdf) — versão PDF do documento decisório.
 - [Arquitetura proposta](docs/arquitetura.md) — limites, fluxo lógico, dados, governança e evolução.
 - [Demonstração Web T2](web/README.md) — instalação, execução e verificações locais.
+- [Especificação T3 — fallback simulado](.specs/features/t3-fallback/spec.md).
 - [Plano](tasks/plan.md) e [checklist](tasks/todo.md) — etapas futuras e estado.
 - [Instruções do trabalho](INSTRUCTIONS.md).
 - [Relatório de validação independente T2](.specs/features/t2-primeiro-fluxo/validation.md).
 
 ## Estado
 
-**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2 implementada e publicada; produto empresarial não implementado.** A demonstração é Web simples com React + TypeScript, Vite e Tailwind, usando políticas sintéticas em JSON, sem backend, banco ou LLM no MVP. A validação independente passou os 9 critérios e matou os 5 mutantes; T3–T8 permanecem pendentes. A demonstração é local e determinística; seu resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2/T3 implementada; produto empresarial não implementado.** T3 passou os checks do implementador; a validação independente ainda está pendente. T4–T8 permanecem pendentes. A demonstração é Web local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 

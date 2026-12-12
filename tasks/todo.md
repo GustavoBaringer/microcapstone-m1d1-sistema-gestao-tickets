@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** documentação e planejamento, com T2 implementada, validada independentemente (9/9 critérios; 5/5 mutantes mortos) e publicada. T1, T2, T9 e T10 concluídas; T3–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 implementada localmente e verificada pelo implementador. Verificação independente de T3 pendente. T1, T2, T3, T9 e T10 concluídas; T4–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -16,13 +16,12 @@
    - **Dependências:** T1.
    - **Arquivos criados/atualizados:** `web/src/`, `web/scripts/`, `web/package.json`, `web/package-lock.json`, `web/README.md`.
 
-3. [ ] **T3 — Implementar fallback e entradas inválidas**
-   - Entrada inválida, regra ausente ou necessidade humana seguem fallback seguro.
-   - Mensagem de encaminhamento informa: “Esta é uma simulação. Nenhuma solicitação foi enviada.”
-   - Não afirmar consulta de pedido, ação financeira ou criação de chamado.
-   - **Verificação esperada:** casos válidos e inválidos confirmam rota; fallback não simula operação real.
+3. [x] **T3 — Implementar fallback e entradas inválidas**
+   - Roteador envia somente a opção exata `exchange` para troca; `human` e qualquer outro valor seguem para `human`.
+   - A UI apresenta o estado “Atendimento humano simulado” e permite reset sem sugerir ticket, contato real ou operação financeira.
+   - **Verificação do implementador:** `npm run verify` passou (designer); `npm test` passou com 15 casos de domínio, browser check dos três estados e prova da fixture JSON alternativa. Verificação independente pendente.
    - **Dependências:** T2.
-    - **Arquivos a criar/atualizar:** código e casos sintéticos futuros; não criados nesta etapa.
+   - **Arquivos criados/atualizados:** `web/src/App.tsx`, `web/src/styles.css`, `web/src/lib/resolve-route.ts`, `web/src/lib/resolve-route.test.mjs`, `web/scripts/check-flow.mjs`, `web/package.json`.
 
 4. [ ] **T4 — Ampliar temas e versionamento**
    - Adicionar temas somente com conteúdo sintético, fonte identificada e versão.
