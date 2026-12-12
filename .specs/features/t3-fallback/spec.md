@@ -59,24 +59,24 @@ A demonstração T2 tem um fluxo sintético de troca, mas ainda não encaminha e
 
 | Requirement ID | Story | Phase | Status |
 |---|---|---|---|
-| FALLBACK-01 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-02 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-03 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-04 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-05 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-06 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-07 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-08 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-09 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-10 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-11 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
-| FALLBACK-12 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (implementer) |
+| FALLBACK-01 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-02 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-03 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-04 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-05 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-06 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-07 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-08 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-09 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-10 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-11 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
+| FALLBACK-12 | P1: Encaminhar para atendimento humano simulado | Implemented | Verified (independent) |
 
-**Coverage:** 12 requirements; 12 mapped to T3; 0 unmapped. All 12 are covered by the implementation checks; fresh independent verification remains pending.
+**Coverage:** 12 requirements; 12 mapped to T3; 0 unmapped. All 12 passed independent verification; three discrimination mutants were killed. See `.specs/features/t3-fallback/validation.md`.
 
 ## Verification
 
-`node --test src/lib/resolve-route.test.mjs` passes 1 table-driven test covering 15 inputs. The implementer's `npm test` passes the domain and browser checks against the refreshed Vite server, including all three UI states and the alternative JSON fixture probe. `npm run verify` also passed per the designer. Independent verification of T3 remains pending.
+`node --test src/lib/resolve-route.test.mjs` passes 1 table-driven test covering 15 inputs. The implementer's `npm test` passes the domain and browser checks against the refreshed Vite server, including all three UI states and the alternative JSON fixture probe. The independent verifier passed 12/12 criteria and killed 3/3 mutants; evidence is in `.specs/features/t3-fallback/validation.md`.
 
 ## Success Criteria
 

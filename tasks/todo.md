@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 implementada localmente e verificada pelo implementador. Verificação independente de T3 pendente. T1, T2, T3, T9 e T10 concluídas; T4–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 implementada e validada independentemente (12/12 critérios; 3/3 mutantes mortos). T1, T2, T3, T9 e T10 concluídas; T4–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -19,7 +19,7 @@
 3. [x] **T3 — Implementar fallback e entradas inválidas**
    - Roteador envia somente a opção exata `exchange` para troca; `human` e qualquer outro valor seguem para `human`.
    - A UI apresenta o estado “Atendimento humano simulado” e permite reset sem sugerir ticket, contato real ou operação financeira.
-   - **Verificação do implementador:** `npm run verify` passou (designer); `npm test` passou com 15 casos de domínio, browser check dos três estados e prova da fixture JSON alternativa. Verificação independente pendente.
+   - **Verificação:** validação independente PASS em 12/12 critérios e 3/3 mutantes mortos. [Relatório](../.specs/features/t3-fallback/validation.md).
    - **Dependências:** T2.
    - **Arquivos criados/atualizados:** `web/src/App.tsx`, `web/src/styles.css`, `web/src/lib/resolve-route.ts`, `web/src/lib/resolve-route.test.mjs`, `web/scripts/check-flow.mjs`, `web/package.json`.
 
