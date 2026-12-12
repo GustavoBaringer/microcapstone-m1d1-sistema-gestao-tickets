@@ -25,7 +25,13 @@ const labels = {
   delivery: "Como funciona a entrega?",
   refund: "Como funciona o reembolso?",
 }
-const notices = ["Demonstração acadêmica", "Dados e políticas fictícios", "Esta é uma simulação. Nenhuma solicitação foi enviada."]
+const notices = [
+  "Demonstração acadêmica",
+  "Dados e políticas fictícios",
+  "Esta é uma simulação. Nenhuma solicitação foi enviada.",
+  "DEMONSTRAÇÃO DE FLUXO DETERMINÍSTICO",
+  "CONTEÚDO SINTÉTICO · SEM OPERAÇÃO REAL",
+]
 const humanTitle = "Atendimento humano simulado"
 const humanCopy = "Em uma operação real, este caso seria direcionado ao suporte humano."
 const baseCatalog = JSON.parse(readFileSync(new URL("../src/data/policy-catalog.json", import.meta.url), "utf8"))
@@ -93,6 +99,9 @@ async function assertOrientation(page, topic) {
 }
 
 async function assertHuman(page) {
+  const label = page.getByText("ATENDIMENTO SIMULADO", { exact: true })
+  assert.equal(await label.count(), 1)
+  assert.equal(await label.isVisible(), true)
   assert.equal(await page.getByRole("heading", { name: humanTitle, exact: true }).count(), 1)
   assert.equal(await page.getByText(humanCopy, { exact: true }).count(), 1)
   await onlyControls(page, ["Voltar ao início"])

@@ -102,7 +102,7 @@ A demonstração hoje depende de uma única política de troca. T4 estabelece ca
 | POLICY-22 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
 | POLICY-23 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
 
-**Coverage:** 23 requirements; 23 mapped to T4; 0 unmapped. POLICY-17–23 are pending UI implementation and independent UI validation; no requirement is marked verified.
+**Coverage:** 23 requirements; 23 mapped to T4; 0 unmapped. All 23 are implemented and verified by the author; independent validation remains pending.
 
 ## Success Criteria
 
