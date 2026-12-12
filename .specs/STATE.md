@@ -11,4 +11,5 @@
 - Backlog canônico e status das tarefas: `tasks/todo.md`. Não duplicar aqui.
 - **T3 — Fallback humano e entradas inválidas:** implementação concluída; validação independente PASS, 12/12 critérios e 3/3 mutantes mortos. Relatório: `.specs/features/t3-fallback/validation.md`.
 - Especificação T3: `.specs/features/t3-fallback/spec.md`.
-- **Handoff:** T2 e T3 estão validadas; T2 está publicada em `main`. T4 é a próxima etapa planejada, ainda não iniciada. Nenhuma implementação posterior foi iniciada automaticamente.
+- **T4 — Catálogo de políticas:** implementação, UI, fixtures e documentação concluídas; `npm run verify` e `npm test` passaram pelo autor (12 testes de domínio + browser). Parent revisou conteúdo e telas; validação independente pendente. Contrato: `.specs/features/t4-politicas/spec.md`; ciclo/rollback: `docs/ciclo-de-politicas.md`.
+- **Handoff:** T2 está publicada; T3 validada independentemente; T4 está implementada e aguarda o verifier independente. T5 é a próxima etapa planejada, não iniciada.

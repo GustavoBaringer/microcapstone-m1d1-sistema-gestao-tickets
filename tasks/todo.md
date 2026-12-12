@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 implementada e validada independentemente (12/12 critérios; 3/3 mutantes mortos). T1, T2, T3, T9 e T10 concluídas; T4–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 implementada e aprovada nos checks do autor, aguardando validação independente. T1–T4, T9 e T10 concluídas localmente; T5–T8 pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -23,13 +23,13 @@
    - **Dependências:** T2.
    - **Arquivos criados/atualizados:** `web/src/App.tsx`, `web/src/styles.css`, `web/src/lib/resolve-route.ts`, `web/src/lib/resolve-route.test.mjs`, `web/scripts/check-flow.mjs`, `web/package.json`.
 
-4. [ ] **T4 — Ampliar temas e versionamento**
-   - Adicionar temas somente com conteúdo sintético, fonte identificada e versão.
-   - Bloquear conteúdo vencido, revogado ou contraditório.
-   - Documentar transições propostas de revisão, aprovação e ativação.
-   - **Verificação esperada:** casos sintéticos cobrem versão vigente e conteúdo inelegível; nenhum rollback reativa política revogada.
+4. [x] **T4 — Ampliar temas e versionamento**
+   - Catálogo sintético versionado para troca, entrega e reembolso; orientação usa somente política aprovada e explicitamente ativa. Vigência UTC, conflito, revogação e fallback são verificados.
+   - Ciclo de revisão, aprovação, ativação e rollback documentado; rollback preserva o registro corrente de bloqueios.
+   - **Verificação do autor:** `npm run verify` e `npm test` passaram (12 testes de domínio e browser para os três temas e políticas inelegíveis); UI revisada pelo parent. Validação independente pendente.
+   - **Documentos:** [especificação T4](../.specs/features/t4-politicas/spec.md), [ciclo e rollback](../docs/ciclo-de-politicas.md), [catálogo](../web/src/data/policy-catalog.json), [bloqueios](../web/src/data/policy-blocks.json).
    - **Dependências:** T2 e T3.
-    - **Arquivos a criar/atualizar:** dados sintéticos e testes a definir após T1.
+    - **Arquivos atualizados:** catálogo, registro de bloqueios, resolver, testes, UI e verificação browser em `web/`; especificação T4 e ciclo em `docs/`.
 
 5. [ ] **T5 — Avaliar comportamento da demo**
    - Medir casos com rota esperada / total.

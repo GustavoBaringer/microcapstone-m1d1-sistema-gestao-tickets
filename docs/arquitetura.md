@@ -15,6 +15,12 @@ O formato acadêmico aprovado é uma aplicação Web simples com React, TypeScri
 
 Essa decisão vale somente para a demonstração acadêmica: não aprova plataforma nem stack empresarial. A interface no cliente não é uma fronteira de segurança para uso em produção. Nenhum dado real ou ação de cliente será habilitado por esta escolha.
 
+## Implementação T4 da demonstração
+
+A demo T4 implementa três temas sintéticos (`exchange`, `delivery`, `refund`) no catálogo local [`web/src/data/policy-catalog.json`](../web/src/data/policy-catalog.json). Cada política tem tópico, identidade `(id, version)`, fonte, resposta, estado e vigência UTC `[validFrom, validUntil)`; cada tema tem uma referência ativa explícita. O registro separado [`web/src/data/policy-blocks.json`](../web/src/data/policy-blocks.json) contém revogações e conflitos declarados. Ativações múltiplas também bloqueiam o tema; versões são opacas e não há escolha automática da mais recente. A resolução falha para o fallback humano em vez de usar conteúdo inelegível.
+
+O ciclo de revisão, aprovação, ativação e revogação, e o rollback manual que altera somente a referência ativa enquanto preserva os bloqueios correntes, estão em [`docs/ciclo-de-politicas.md`](ciclo-de-politicas.md). Esses JSON e fluxos são demonstração local, não administração, ledger protegido, autorização ou operação empresarial.
+
 ## Visão lógica
 
 Os blocos abaixo são responsabilidades lógicas, não serviços ou componentes já implementados:

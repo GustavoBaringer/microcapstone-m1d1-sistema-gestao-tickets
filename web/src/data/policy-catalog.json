@@ -1,0 +1,39 @@
+{
+  "policies": [
+    {
+      "topic": "exchange",
+      "id": "POL-TROCA-DEMO",
+      "version": "1.0.0",
+      "source": "Política fictícia de trocas",
+      "response": "Nesta loja fictícia, a troca começa pela conferência do comprovante de compra e das condições do produto. A análise e a autorização são feitas por uma pessoa. Esta demonstração não recebe documentos nem cria solicitações.",
+      "status": "approved",
+      "validFrom": "2026-01-01T00:00:00.000Z",
+      "validUntil": null
+    },
+    {
+      "topic": "delivery",
+      "id": "POL-ENTREGA-DEMO",
+      "version": "1.0.0",
+      "source": "Política fictícia de entrega",
+      "response": "Nesta loja fictícia, informações sobre entrega são orientações gerais. Para verificar um pedido específico, seria necessário consultar o sistema da loja com acesso autorizado. Esta demonstração não consulta pedidos nem informa uma situação real de entrega.",
+      "status": "approved",
+      "validFrom": "2026-01-01T00:00:00.000Z",
+      "validUntil": null
+    },
+    {
+      "topic": "refund",
+      "id": "POL-REEMBOLSO-DEMO",
+      "version": "1.0.0",
+      "source": "Política fictícia de reembolso",
+      "response": "Nesta loja fictícia, um pedido de reembolso depende da análise da compra e das condições aplicáveis por uma pessoa. Esta demonstração apenas explica esse fluxo, não autoriza pagamentos, não calcula valores e não inicia reembolsos.",
+      "status": "approved",
+      "validFrom": "2026-01-01T00:00:00.000Z",
+      "validUntil": null
+    }
+  ],
+  "active": [
+    { "topic": "exchange", "id": "POL-TROCA-DEMO", "version": "1.0.0" },
+    { "topic": "delivery", "id": "POL-ENTREGA-DEMO", "version": "1.0.0" },
+    { "topic": "refund", "id": "POL-REEMBOLSO-DEMO", "version": "1.0.0" }
+  ]
+}

@@ -13,16 +13,18 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 - [Decisão técnica em Markdown](docs/decisao-tecnica.md) — documento decisório.
 - [Decisão técnica em PDF](docs/decisao-tecnica.pdf) — versão PDF do documento decisório.
 - [Arquitetura proposta](docs/arquitetura.md) — limites, fluxo lógico, dados, governança e evolução.
-- [Demonstração Web T2](web/README.md) — instalação, execução e verificações locais.
+- [Demonstração Web T2–T4](web/README.md) — instalação, execução e verificações locais.
 - [Especificação T3 — fallback simulado](.specs/features/t3-fallback/spec.md).
 - [Relatório de validação independente T3](.specs/features/t3-fallback/validation.md).
+- [Especificação T4 — catálogo de políticas](.specs/features/t4-politicas/spec.md).
+- [Ciclo de vida e rollback das políticas T4](docs/ciclo-de-politicas.md).
 - [Plano](tasks/plan.md) e [checklist](tasks/todo.md) — etapas futuras e estado.
 - [Instruções do trabalho](INSTRUCTIONS.md).
 - [Relatório de validação independente T2](.specs/features/t2-primeiro-fluxo/validation.md).
 
 ## Estado
 
-**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2/T3 implementada; produto empresarial não implementado.** T3 passou a validação independente (12/12 critérios; 3/3 mutantes mortos). T4–T8 permanecem pendentes. A demonstração é Web local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2/T3/T4 implementada; produto empresarial não implementado.** T3 passou validação independente (12/12 critérios; 3/3 mutantes mortos); T4 passou os checks do autor e aguarda validação independente. T5–T8 permanecem pendentes. A demonstração é Web local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 
