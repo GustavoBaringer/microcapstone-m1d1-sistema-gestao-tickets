@@ -78,31 +78,31 @@ A demonstração hoje depende de uma única política de troca. T4 estabelece ca
 
 | Requirement ID | Story | Phase | Status |
 |---|---|---|---|
-| POLICY-01 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-02 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-03 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-04 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-05 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-06 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-07 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-08 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-09 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-10 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-11 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-12 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-13 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-14 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-15 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-16 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-17 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-18 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-19 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-20 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-21 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-22 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
-| POLICY-23 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (author) |
+| POLICY-01 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-02 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-03 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-04 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-05 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-06 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-07 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-08 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-09 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-10 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-11 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-12 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-13 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-14 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-15 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-16 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-17 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-18 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-19 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-20 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-21 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-22 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
+| POLICY-23 | P1: Obter orientação da política explicitamente ativa | Implemented | Verified (independent) |
 
-**Coverage:** 23 requirements; 23 mapped to T4; 0 unmapped. All 23 are implemented and verified by the author; independent validation remains pending.
+**Coverage:** 23 requirements; 23 mapped to T4; 0 unmapped. Independent validation PASS: 23/23 criteria and 6/6 mutants killed (4 reused from round one, 2 fresh). See `.specs/features/t4-politicas/validation.md`.
 
 ## Success Criteria
 

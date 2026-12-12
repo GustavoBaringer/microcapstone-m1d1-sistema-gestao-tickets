@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 implementada e aprovada nos checks do autor, aguardando validação independente. T1–T4, T9 e T10 concluídas localmente; T5–T8 pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos). T1–T4, T9 e T10 concluídas; T11 é a publicação T3/T4 pendente; T5–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -26,8 +26,8 @@
 4. [x] **T4 — Ampliar temas e versionamento**
    - Catálogo sintético versionado para troca, entrega e reembolso; orientação usa somente política aprovada e explicitamente ativa. Vigência UTC, conflito, revogação e fallback são verificados.
    - Ciclo de revisão, aprovação, ativação e rollback documentado; rollback preserva o registro corrente de bloqueios.
-   - **Verificação do autor:** `npm run verify` e `npm test` passaram (12 testes de domínio e browser para os três temas e políticas inelegíveis); UI revisada pelo parent. Validação independente pendente.
-   - **Documentos:** [especificação T4](../.specs/features/t4-politicas/spec.md), [ciclo e rollback](../docs/ciclo-de-politicas.md), [catálogo](../web/src/data/policy-catalog.json), [bloqueios](../web/src/data/policy-blocks.json).
+    - **Verificação:** `npm run verify` e `npm test` passaram pelo autor; validação independente PASS em 23/23 critérios e 6/6 mutantes. [Relatório](../.specs/features/t4-politicas/validation.md).
+    - **Documentos:** [especificação T4](../.specs/features/t4-politicas/spec.md), [ciclo e rollback](../docs/ciclo-de-politicas.md), [catálogo](../web/src/data/policy-catalog.json), [bloqueios](../web/src/data/policy-blocks.json).
    - **Dependências:** T2 e T3.
     - **Arquivos atualizados:** catálogo, registro de bloqueios, resolver, testes, UI e verificação browser em `web/`; especificação T4 e ciclo em `docs/`.
 
@@ -73,5 +73,10 @@
 10. [x] **T10 — Publicar a entrega final T2**
     - Com verificador independente PASS e gate de estado aprovados, criar o commit de entrega e fazer push normal para `main`, sem force push.
     - **Verificação:** gate de estado aprovado; push normal para `main` confirmado com SHA remoto igual ao commit local.
-    - **Dependências:** validação independente e gate de estado aprovados.
-    - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.
+     - **Dependências:** validação independente e gate de estado aprovados.
+     - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.
+
+11. [ ] **T11 — Publicar T3 e T4 validadas**
+    - Publicar os commits locais pendentes de T3 e T4 por push normal para `main`, sem reescrever histórico.
+    - **Critérios de aceite:** validação independente PASS e gate de estado aprovado antes da publicação; push confirmado e SHA remoto igual ao SHA final local.
+    - **Dependências:** T3 e T4 validadas independentemente; autorização de publicação concedida para este release.

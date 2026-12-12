@@ -11,7 +11,7 @@ O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). 
 1. **T1 — Formato e stack (concluída):** formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
 2. **T2 — Primeiro fluxo (implementado e validado independentemente):** uma rota guiada determinística com conteúdo sintético versionado.
 3. **T3 — Humano e entradas inválidas (implementada e validada independentemente):** roteamento de domínio e estado humano simulado sem integração real.
-4. **T4 — Temas e versionamento (implementada; checks do autor aprovados, validação independente pendente):** catálogo local para três temas, resolução por ativação explícita, bloqueios e ciclo/rollback documentados.
+4. **T4 — Temas e versionamento (implementada e validada independentemente):** catálogo local para três temas, resolução por ativação explícita, bloqueios e ciclo/rollback documentados. Validação PASS em 23/23 critérios e 6/6 mutantes ([relatório](../.specs/features/t4-politicas/validation.md)).
 5. **T5 — Avaliação:** verificar rotas, fallbacks e uso de versão vigente em casos sintéticos.
 6. **T6 — Reprodutibilidade:** documentar e verificar como reproduzir a demonstração e seus resultados.
 7. **T7 — Desenho de piloto real:** levantar gargalo, baseline, canais, plataforma, políticas, autorização de dados, custos e responsáveis antes de propor piloto. Pode ocorrer em paralelo à demo; não é requisito para concluí-la.
@@ -28,4 +28,4 @@ Riscos iniciais: informações ou políticas desatualizadas; fallback inacessív
 
 ## Artefatos futuros
 
-A implementação da demonstração T2–T4 está em `web/`: UI em `web/src/App.tsx`, catálogo e registro em `web/src/data/`, e resolver em `web/src/lib/`. A documentação do catálogo e do rollback está em `docs/ciclo-de-politicas.md`. T4 aguarda validação independente; T5 é a próxima etapa planejada, não iniciada. T6–T8 permanecem futuras. A plataforma empresarial continua desconhecida, sem integração ou infraestrutura aprovada.
+A implementação da demonstração T2–T4 está em `web/`: UI em `web/src/App.tsx`, catálogo e registro em `web/src/data/`, e resolver em `web/src/lib/`. A documentação do catálogo e do rollback está em `docs/ciclo-de-politicas.md`. T4 passou validação independente; sua publicação T3/T4 está pendente da T11. T5 é a próxima etapa funcional planejada, ainda não iniciada; T6–T8 permanecem futuras. A plataforma empresarial continua desconhecida, sem integração ou infraestrutura aprovada.
