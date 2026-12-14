@@ -14,6 +14,7 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 - [Decisão técnica em PDF](docs/decisao-tecnica.pdf) — versão PDF do documento decisório.
 - [Arquitetura proposta](docs/arquitetura.md) — limites, fluxo lógico, dados, governança e evolução.
 - [Demonstração Web T2–T4](web/README.md) — instalação, execução e verificações locais.
+- [Saída de avaliação funcional T5](docs/avaliacao-demo.json) — resultado sintético gerado pela CLI.
 - [Especificação T3 — fallback simulado](.specs/features/t3-fallback/spec.md).
 - [Relatório de validação independente T3](.specs/features/t3-fallback/validation.md).
 - [Especificação T4 — catálogo de políticas](.specs/features/t4-politicas/spec.md).
@@ -25,7 +26,9 @@ No curto prazo, avaliar FAQ revisada e fluxos guiados por regras, com caminho hu
 
 ## Estado
 
-**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2/T3/T4 implementada; produto empresarial não implementado.** T3 passou validação independente (12/12 critérios; 3/3 mutantes mortos); T4 passou validação independente (23/23 critérios; 6/6 mutantes mortos; [relatório](.specs/features/t4-politicas/validation.md)). T3/T4 foram publicadas em `main`; T5–T8 permanecem pendentes. A demonstração é Web local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, desempenho com clientes ou prontidão para produção.
+**Documentação, ferramenta de geração do PDF e demonstração acadêmica T2–T5 implementadas; produto empresarial não implementado.** T3 passou validação independente (12/12 critérios; 3/3 mutantes mortos); T4 passou validação independente (23/23 critérios; 6/6 mutantes mortos; [relatório](.specs/features/t4-politicas/validation.md)). T5 passou os gates do autor; validação independente pendente. T2–T4 foram publicadas em `main`; T6–T8 permanecem pendentes. A demo é local e determinística, baseada em dados sintéticos, sem backend, banco ou LLM no MVP. Resultado funcional não comprova redução de tickets, ROI, CSAT, desempenho com clientes ou prontidão para produção.
+
+Para avaliar T5, entre em `web/` e execute `npm run --silent evaluate`. A CLI Node.js imprime JSON sem cabeçalhos npm. São 14 casos sintéticos com relógio fixo; as métricas têm denominadores explícitos e razão `null` quando o denominador é zero. Códigos de saída: 0 PASS, 1 divergência, 2 erro de configuração. Os eventos pertencem ao benchmark local, não são telemetria de clientes. O oráculo é uma curadoria literal sujeita a erro humano, não garantia de produção ou resultado de negócio. A próxima tarefa planejada é T6, ainda não iniciada.
 
 Antes de redistribuir materiais didáticos de origem, revisar autorização e direitos aplicáveis; nenhuma licença é presumida.
 

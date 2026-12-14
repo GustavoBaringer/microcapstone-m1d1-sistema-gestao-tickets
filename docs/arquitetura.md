@@ -21,6 +21,10 @@ A demo T4 implementa três temas sintéticos (`exchange`, `delivery`, `refund`) 
 
 O ciclo de revisão, aprovação, ativação e revogação, e o rollback manual que altera somente a referência ativa enquanto preserva os bloqueios correntes, estão em [`docs/ciclo-de-politicas.md`](ciclo-de-politicas.md). Esses JSON e fluxos são demonstração local, não administração, ledger protegido, autorização ou operação empresarial.
 
+## Avaliação T5 da demonstração
+
+A CLI [`web/scripts/evaluate.mjs`](../web/scripts/evaluate.mjs) executa 14 casos sintéticos no Node.js, sem servidor. Ela clona os JSON atuais de catálogo e bloqueios, usa relógio fixo, e compara resultados com um snapshot literal curado. O snapshot independente pode divergir dos dados de entrada; sua curadoria reduz tautologia, mas não é prova formal. A saída JSON contém eventos do benchmark sintético, não telemetria de clientes. As métricas são funcionais e não demonstram resultado empresarial.
+
 ## Visão lógica
 
 Os blocos abaixo são responsabilidades lógicas, não serviços ou componentes já implementados:

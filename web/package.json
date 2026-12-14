@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "verify": "npm run typecheck && npm run build",
     "screenshot": "node scripts/screenshot.mjs",
-    "test": "node --test src/lib/resolve-route.test.mjs && node scripts/check-flow.mjs"
+    "evaluate": "node scripts/evaluate.mjs",
+    "test": "node --test src/lib/resolve-route.test.mjs scripts/evaluate.test.mjs && node scripts/check-flow.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

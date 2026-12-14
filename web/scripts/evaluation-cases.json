@@ -1,0 +1,18 @@
+{
+  "cases": [
+    { "id": "C01", "scenario": "normal", "input": "exchange", "expectedRoute": "orientation", "expectedReason": null, "expectedPolicyRef": { "id": "POL-TROCA-DEMO", "version": "1.0.0" } },
+    { "id": "C02", "scenario": "normal", "input": "delivery", "expectedRoute": "orientation", "expectedReason": null, "expectedPolicyRef": { "id": "POL-ENTREGA-DEMO", "version": "1.0.0" } },
+    { "id": "C03", "scenario": "normal", "input": "refund", "expectedRoute": "orientation", "expectedReason": null, "expectedPolicyRef": { "id": "POL-REEMBOLSO-DEMO", "version": "1.0.0" } },
+    { "id": "C04", "scenario": "normal", "input": "human", "expectedRoute": "human", "expectedReason": "requested", "expectedPolicyRef": null },
+    { "id": "C05", "scenario": "normal", "input": {}, "expectedRoute": "human", "expectedReason": "unknown_option", "expectedPolicyRef": null },
+    { "id": "C06", "scenario": "expired", "input": "exchange", "expectedRoute": "human", "expectedReason": "expired", "expectedPolicyRef": null },
+    { "id": "C07", "scenario": "future", "input": "exchange", "expectedRoute": "human", "expectedReason": "not_yet_valid", "expectedPolicyRef": null },
+    { "id": "C08", "scenario": "revoked", "input": "exchange", "expectedRoute": "human", "expectedReason": "revoked", "expectedPolicyRef": null },
+    { "id": "C09", "scenario": "review", "input": "exchange", "expectedRoute": "human", "expectedReason": "not_approved", "expectedPolicyRef": null },
+    { "id": "C10", "scenario": "declaredConflict", "input": "exchange", "expectedRoute": "human", "expectedReason": "conflict", "expectedPolicyRef": null },
+    { "id": "C11", "scenario": "duplicateActive", "input": "exchange", "expectedRoute": "human", "expectedReason": "conflict", "expectedPolicyRef": null },
+    { "id": "C12", "scenario": "missingPolicy", "input": "exchange", "expectedRoute": "human", "expectedReason": "missing_policy", "expectedPolicyRef": null },
+    { "id": "C13", "scenario": "rollbackValid", "input": "exchange", "expectedRoute": "orientation", "expectedReason": null, "expectedPolicyRef": { "id": "POL-TROCA-DEMO", "version": "0.9.0" } },
+    { "id": "C14", "scenario": "rollbackRevoked", "input": "exchange", "expectedRoute": "human", "expectedReason": "revoked", "expectedPolicyRef": null }
+  ]
+}

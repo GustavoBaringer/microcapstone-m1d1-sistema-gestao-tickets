@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos). T1–T4 e T9–T11 concluídas; T5–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 implementada e gates do autor PASS, validação independente pendente. T1–T5 e T9–T11 concluídas; T6–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -31,13 +31,13 @@
    - **Dependências:** T2 e T3.
     - **Arquivos atualizados:** catálogo, registro de bloqueios, resolver, testes, UI e verificação browser em `web/`; especificação T4 e ciclo em `docs/`.
 
-5. [ ] **T5 — Avaliar comportamento da demo**
+ 5. [x] **T5 — Avaliar comportamento da demo**
    - Medir casos com rota esperada / total.
    - Medir fallbacks corretos / casos que exigem fallback.
    - Medir orientações em versão vigente / orientações totais.
-    - **Verificação esperada:** resultados reproduzíveis nos casos sintéticos; uma alteração proposital de rota esperada faz a verificação falhar; eventos não contêm texto livre ou dados pessoais. Apresentar métricas como funcionais, não empresariais.
+     - **Verificação:** CLI Node.js headless e testes nativos; `npm run verify`, `npm test`, gate da spec e `node --test scripts/evaluate.test.mjs` passaram pelo autor. Fixture baseline 14/14 rotas, 10/10 fallbacks, 4/4 elegibilidades. CLI usa saída JSON determinística e eventos sintéticos sem dados de clientes. Validação independente ainda pendente.
    - **Dependências:** T2, T3 e T4.
-    - **Arquivos a criar/atualizar:** relatório ou saída de avaliação a definir após T1.
+     - **Arquivos atualizados:** `.specs/features/t5-avaliacao/spec.md`, `web/scripts/evaluate.mjs`, `web/scripts/evaluate.test.mjs`, `web/scripts/evaluation-cases.json`, `web/package.json`, `web/README.md`, `docs/avaliacao-demo.json`.
 
 6. [ ] **T6 — Tornar a demo reproduzível**
    - Registrar pré-requisitos e passos de execução após stack definida.
