@@ -68,19 +68,19 @@ A demo precisa de uma verificação reproduzível que compare o roteador puro co
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| EVAL-01 | P1 | Implemented | Verified (author) |
-| EVAL-02 | P1 | Implemented | Verified (author) |
-| EVAL-03 | P1 | Implemented | Verified (author) |
-| EVAL-04 | P1 | Implemented | Verified (author) |
-| EVAL-05 | P1 | Implemented | Verified (author) |
-| EVAL-06 | P1 | Implemented | Verified (author) |
-| EVAL-07 | P1 | Implemented | Verified (author) |
-| EVAL-08 | P1 | Implemented | Verified (author) |
-| EVAL-09 | P1 | Implemented | Verified (author) |
-| EVAL-10 | P1 | Implemented | Verified (author) |
-| EVAL-11 | P1 | Implemented | Verified (author) |
+| EVAL-01 | P1 | Implemented | Verified (independent) |
+| EVAL-02 | P1 | Implemented | Verified (independent) |
+| EVAL-03 | P1 | Implemented | Verified (independent) |
+| EVAL-04 | P1 | Implemented | Verified (independent) |
+| EVAL-05 | P1 | Implemented | Verified (independent) |
+| EVAL-06 | P1 | Implemented | Verified (independent) |
+| EVAL-07 | P1 | Implemented | Verified (independent) |
+| EVAL-08 | P1 | Implemented | Verified (independent) |
+| EVAL-09 | P1 | Implemented | Verified (independent) |
+| EVAL-10 | P1 | Implemented | Verified (independent) |
+| EVAL-11 | P1 | Implemented | Verified (independent) |
 
-**Coverage:** 11 requisitos; todos mapeados à implementação e testes. Gates do autor PASS; validação independente pendente.
+**Coverage:** 11 requisitos; todos mapeados à implementação e testes. Gates do autor e validação independente PASS; ver `.specs/features/t5-avaliacao/validation.md`.
 
 ## Success Criteria
 
@@ -88,4 +88,4 @@ A demo precisa de uma verificação reproduzível que compare o roteador puro co
 - [x] Testes nativos cobrem divergência, dados inválidos, métricas, determinismo e privacidade.
 - [x] CLI funciona sem servidor, dependências novas ou alterações aos dados persistidos.
 
-Implementação e gates do autor passaram; validação independente permanece pendente.
+Implementação e gates do autor passaram; validação independente PASS em 11/11 critérios.
