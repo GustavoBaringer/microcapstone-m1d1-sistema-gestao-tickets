@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios). T1–T5 e T9–T11 concluídas; T6–T8 permanecem pendentes. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6 documentação e reprodução do autor PASS, validação independente pendente. T1–T6 e T9–T11 concluídas; T7–T8 permanecem pendentes. T7 está limitada a plano acadêmico; execução real está bloqueada por falta de dados e autorização. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -39,13 +39,13 @@
    - **Dependências:** T2, T3 e T4.
       - **Arquivos atualizados:** `.specs/features/t5-avaliacao/spec.md`, [validação independente](../.specs/features/t5-avaliacao/validation.md), `web/scripts/evaluate.mjs`, `web/scripts/evaluate.test.mjs`, `web/scripts/evaluation-cases.json`, `web/package.json`, `web/README.md`, `docs/avaliacao-demo.json`.
 
-6. [ ] **T6 — Tornar a demo reproduzível**
+ 6. [x] **T6 — Tornar a demo reproduzível**
    - Registrar pré-requisitos e passos de execução após stack definida.
    - Registrar como executar a verificação e interpretar seus limites.
    - Distinguir claramente funcionamento sintético de hipótese de negócio.
-   - **Verificação esperada:** outra pessoa reproduz a execução e os resultados documentados.
+    - **Verificação:** preflight do autor PASS numa cópia `git archive` sem `node_modules`: CLI, 26 testes nativos e comparação byte a byte da amostra passaram em Node 24.21.0/npm 11.19.0. Guia também documenta UI/browser opcional e PDF somente em cópia descartável. Verificação independente do guia pendente.
    - **Dependências:** T1 a T5.
-    - **Arquivos a criar/atualizar:** instruções de execução e testes a definir após T1.
+     - **Arquivos atualizados:** `docs/reproducao.md`, `web/README.md` (setup), `.nvmrc`, `.specs/features/conclusao-capstone/spec.md`.
 
 7. [ ] **T7 — Desenhar eventual piloto empresarial**
    - Levantar gargalo, plataforma/canais, políticas, baseline, orçamento e responsáveis; nenhum desses dados está confirmado.

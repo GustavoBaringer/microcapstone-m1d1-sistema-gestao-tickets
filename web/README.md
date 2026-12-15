@@ -4,33 +4,54 @@ Demonstração local, determinística e inteiramente sintética. Não envia soli
 
 ## Requisitos e execução
 
-Requer Node.js 24 e npm. Na pasta `web/`:
+O núcleo de avaliação T5 requer somente Node.js 24 e não exige instalação, servidor ou Chromium:
 
 ```bash
-npm ci
-npm run dev
+cd web
+node scripts/evaluate.mjs
+node --test src/lib/resolve-route.test.mjs scripts/evaluate.test.mjs
 ```
 
-Abra `http://localhost:13000`. Mantenha esse servidor em execução e use outro terminal, também em `web/`, para as verificações. Para escolher outra porta, defina `PORT` ao iniciar o servidor e use a mesma URL em `BASE_URL` nos testes.
+Para interface e build, use Node.js 24 (`.nvmrc` na raiz) e instale as versões do lockfile:
+
+```bash
+cd web
+npm ci
+npm run verify
+```
+
+Para os testes browser, a versão travada é `playwright-core` 1.66.0. Instale Chromium com a CLI correspondente, sem adicionar dependência ao projeto, e obtenha o executável compatível:
+
+```bash
+npx --yes playwright@1.66.0 install chromium
+export CHROMIUM_PATH="$(node -e 'import("playwright-core").then(({chromium}) => process.stdout.write(chromium.executablePath()))')"
+export SHOTS_DIR=/tmp/opencode/t6-repro-shots
+```
+
+Inicie o servidor em terminal separado numa porta isolada:
+
+```bash
+PORT=13010 npm run dev -- --host 127.0.0.1 --strictPort
+```
+
+No outro terminal, também em `web/`, execute:
+
+```bash
+BASE_URL=http://127.0.0.1:13010 npm test
+```
+
+`npm run verify` faz typecheck e build. `npm test` executa os testes nativos e o browser check, que exige o servidor e Chromium.
 
 No WSL com o projeto sob `/mnt/c`, se o servidor não perceber alterações nos arquivos, reinicie-o com:
 
 ```bash
-CHOKIDAR_USEPOLLING=true npm run dev -- --host 127.0.0.1 --port 13000 --strictPort
+PORT=13010 CHOKIDAR_USEPOLLING=true npm run dev -- --host 127.0.0.1 --strictPort
 ```
 
 O Vite instalado neste projeto inclui o watcher Chokidar e lê `CHOKIDAR_USEPOLLING` (sem underscore entre `USE` e `POLLING`). Esse ajuste foi verificado neste ambiente WSL; não é uma garantia para todo ambiente.
+Se a porta 13010 estiver ocupada, escolha outra porta livre e use o mesmo valor em `PORT` e `BASE_URL`. Não encerre servidores de outras sessões. Capturas vão para o diretório indicado em `SHOTS_DIR`.
 
-## Verificações
-
-```bash
-npm run verify
-npm test
-```
-
-`npm run verify` faz typecheck e build; `npm test` executa 12 testes de domínio e a verificação browser contra o servidor Vite já iniciado. A verificação browser percorre os estados inicial e de orientação para troca, entrega e reembolso, além do atendimento humano, em larguras de 390, 768 e 1440 px; verifica navegação, reset, controles, avisos, proveniência e ausência de chamadas de negócio. As capturas vão para a pasta ignorada `shots/`, criada pelo teste se necessário. Para usar outra pasta, defina `SHOTS_DIR=/caminho/temporario`.
-
-Os scripts usam Chromium no cache do Playwright. Se necessário, instale-o com `npx playwright@latest install chromium` ou informe o executável por `CHROMIUM_PATH=/caminho/do/chromium` ou `CHROME_PATH=/caminho/do/chromium`; ambos os scripts aceitam os dois nomes.
+O guia [Reprodução T6](../docs/reproducao.md) detalha o fluxo núcleo sem dependências, browser e PDF opcional, além dos limites do preflight.
 
 O catálogo sintético está em [`src/data/policy-catalog.json`](src/data/policy-catalog.json), com políticas de troca, entrega e reembolso e referências `active` explícitas. [`src/data/policy-blocks.json`](src/data/policy-blocks.json) mantém separado o registro corrente de revogações e conflitos. Datas usam UTC canônico e intervalo `[validFrom, validUntil)` (`null` não expira); somente a versão explicitamente ativa pode orientar. Conflito declarado ou ativações múltiplas bloqueiam o tema; não há ordenação de versões nem seleção automática. O browser check testa três temas, proveniência e fixture inelegível, além de rejeitar chamadas de negócio/backend.
 
