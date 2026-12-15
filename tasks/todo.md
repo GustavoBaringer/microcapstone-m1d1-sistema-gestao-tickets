@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6 documentação e reprodução do autor PASS, validação independente pendente. T1–T6 e T9–T11 concluídas; T7–T8 permanecem pendentes. T7 está limitada a plano acadêmico; execução real está bloqueada por falta de dados e autorização. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6 documentação e reprodução do autor PASS, validação independente pendente; T7 plano acadêmico entregue com NO-GO para execução real. T1–T7 e T9–T11 concluídas; T8 permanece pendente. O piloto real está bloqueado por falta de dados e autorização. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -47,13 +47,12 @@
    - **Dependências:** T1 a T5.
      - **Arquivos atualizados:** `docs/reproducao.md`, `web/README.md` (setup), `.nvmrc`, `.specs/features/conclusao-capstone/spec.md`.
 
-7. [ ] **T7 — Desenhar eventual piloto empresarial**
-   - Levantar gargalo, plataforma/canais, políticas, baseline, orçamento e responsáveis; nenhum desses dados está confirmado.
-   - Definir primeira resposta útil, resolução/recontato com janela, satisfação e taxa de resposta, custo total por resolução incluindo humanos.
-   - Confirmar autorização, finalidade, acesso, retenção e descarte antes de dados reais.
-   - **Verificação esperada:** proposta de piloto com baseline e comparação equivalente, riscos e critérios de interrupção aprovados pelos responsáveis.
-   - **Dependências:** levantamento empresarial; pode ocorrer em paralelo à demo e não bloqueia sua conclusão.
-    - **Arquivos a criar/atualizar:** plano de piloto e avaliação de dados a definir; nenhum dado real autorizado por este checklist.
+ 7. [x] **T7 — Entregar plano acadêmico de piloto (execução empresarial NO-GO)**
+    - O plano organiza requisitos, métricas e gates futuros; dados empresariais desconhecidos permanecem marcados como pendentes, sem responsáveis nomeados ou aprovação presumida.
+    - O piloto real não foi executado nem autorizado. Não coletar dados nem iniciar integração sem as aprovações listadas no plano.
+    - **Verificação:** [plano acadêmico](../docs/plano-piloto.md) entregue; todas as lacunas e gates reais permanecem explícitos. Verificação independente do fechamento do capstone pendente.
+    - **Dependências:** nenhuma para a entrega acadêmica; execução empresarial continua bloqueada por levantamento, autorização e aprovação.
+    - **Arquivos atualizados:** `docs/plano-piloto.md`, `.specs/features/conclusao-capstone/spec.md`.
 
 8. [ ] **T8 — Avaliar LLM opcionalmente**
    - Só propor se evidência justificar comparação com regras; manter desativada por padrão.
