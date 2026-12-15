@@ -63,6 +63,8 @@ Em outro terminal, também em `web/`, execute os testes browser contra essa URL:
 
 ```sh
 cd /caminho/do/projeto/web
+CHROMIUM_PATH="$(node -e 'import("playwright-core").then(({chromium}) => process.stdout.write(chromium.executablePath()))')" \
+SHOTS_DIR=/tmp/opencode/t6-repro-shots \
 BASE_URL=http://127.0.0.1:13010 npm test
 ```
 

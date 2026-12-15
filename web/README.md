@@ -37,10 +37,13 @@ PORT=13010 npm run dev -- --host 127.0.0.1 --strictPort
 No outro terminal, também em `web/`, execute:
 
 ```bash
+cd /caminho/do/projeto/web
+CHROMIUM_PATH="$(node -e 'import("playwright-core").then(({chromium}) => process.stdout.write(chromium.executablePath()))')" \
+SHOTS_DIR=/tmp/opencode/t6-repro-shots \
 BASE_URL=http://127.0.0.1:13010 npm test
 ```
 
-`npm run verify` faz typecheck e build. `npm test` executa os testes nativos e o browser check, que exige o servidor e Chromium.
+`npm run verify` faz typecheck e build. `npm test` executa 26 testes nativos e o browser check, que exige o servidor e Chromium.
 
 No WSL com o projeto sob `/mnt/c`, se o servidor não perceber alterações nos arquivos, reinicie-o com:
 
@@ -55,7 +58,7 @@ O guia [Reprodução T6](../docs/reproducao.md) detalha o fluxo núcleo sem depe
 
 O catálogo sintético está em [`src/data/policy-catalog.json`](src/data/policy-catalog.json), com políticas de troca, entrega e reembolso e referências `active` explícitas. [`src/data/policy-blocks.json`](src/data/policy-blocks.json) mantém separado o registro corrente de revogações e conflitos. Datas usam UTC canônico e intervalo `[validFrom, validUntil)` (`null` não expira); somente a versão explicitamente ativa pode orientar. Conflito declarado ou ativações múltiplas bloqueiam o tema; não há ordenação de versões nem seleção automática. O browser check testa três temas, proveniência e fixture inelegível, além de rejeitar chamadas de negócio/backend.
 
-O [ciclo T4](../docs/ciclo-de-politicas.md) documenta revisão, aprovação, ativação, revogação e rollback manual. Rollback altera apenas a referência ativa numa cópia do catálogo e preserva o registro corrente de bloqueios; uma versão revogada não é reativada. A demo não cria ticket, contato, fila ou prazo de atendimento. T4 passou validação independente; T5 passou os gates do autor e aguarda validação independente. Não há backend, banco, dados de clientes ou ações reais.
+O [ciclo T4](../docs/ciclo-de-politicas.md) documenta revisão, aprovação, ativação, revogação e rollback manual. Rollback altera apenas a referência ativa numa cópia do catálogo e preserva o registro corrente de bloqueios; uma versão revogada não é reativada. A demo não cria ticket, contato, fila ou prazo de atendimento. T4 passou validação independente; T5 passou validação independente (11/11 critérios; [relatório](../.specs/features/t5-avaliacao/validation.md)). Não há backend, banco, dados de clientes ou ações reais.
 
 ## Avaliação funcional T5
 
@@ -63,8 +66,10 @@ Node.js 24 executa o avaliador headless, sem servidor:
 
 ```bash
 npm run --silent evaluate
-npm test
+node --test scripts/evaluate.test.mjs
 ```
+
+O bloco é headless: `npm test` completo também executa a verificação browser e requer Chromium e servidor conforme os passos de setup acima.
 
 `npm run --silent evaluate` imprime somente JSON. A fixture fechada [`scripts/evaluation-cases.json`](scripts/evaluation-cases.json) contém 14 casos sintéticos, e cada execução invoca o resolver uma vez por caso. Saída/código: `PASS`/0, divergência `FAIL`/1 ou manifesto/configuração inválida `ERROR`/2. `--manifest caminho.json` seleciona outra fixture com o mesmo esquema estrito.
 
