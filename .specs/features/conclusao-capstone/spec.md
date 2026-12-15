@@ -8,7 +8,7 @@ A demonstração T2–T5 está implementada, mas uma pessoa externa ainda precis
 
 - [x] Documentar e reproduzir a execução headless T5 numa cópia limpa, sem `node_modules`.
 - [x] Entregar plano acadêmico de piloto marcado NO-GO para execução empresarial.
-- [ ] Registrar a decisão de não adotar LLM agora e os critérios para reavaliar.
+- [x] Registrar a decisão de não adotar LLM agora e os critérios para reavaliar.
 
 ## Out of Scope
 
@@ -23,7 +23,7 @@ A demonstração T2–T5 está implementada, mas uma pessoa externa ainda precis
 | Decisão | Padrão escolhido | Motivo | Confirmado? |
 | --- | --- | --- | --- |
 | Runtime de reprodução | Node.js 24, preflight em 24.21.0; `npm ci` para UI | Alinha runtime e lockfile conhecidos, mantendo o núcleo sem instalação. | Sim |
-| Alcance de T7 | Entrega futura de plano acadêmico; piloto real bloqueado | Dados e aprovações empresariais não foram fornecidos. | Sim |
+| Alcance de T7 | Plano acadêmico entregue; execução de piloto real bloqueada | Dados e aprovações empresariais não foram fornecidos. | Sim |
 | Decisão T8 | Não adotar nem implementar LLM agora; reconsiderar se evidência justificar comparação | Regras sintéticas são o único baseline disponível. | Sim |
 
 **Open questions:** none requiring a design decision; missing business inputs and pilot authorization are explicit T7 blockers, not assumed facts.
@@ -69,13 +69,13 @@ A demonstração T2–T5 está implementada, mas uma pessoa externa ainda precis
 | FINAL-04 | P1 | Implemented | Verified (author) |
 | FINAL-05 | P2 | Implemented | Verified (author) |
 | FINAL-06 | P2 | Implemented | Verified (author) |
-| FINAL-07 | P2 | Pending | Pending |
-| FINAL-08 | P2 | Pending | Pending |
+| FINAL-07 | P2 | Implemented | Verified (author) |
+| FINAL-08 | P2 | Implemented | Verified (author) |
 
-**Coverage:** 8 requisitos; FINAL-01 a FINAL-06 documentados e verificados pelo autor; T6 aguarda verificação independente. FINAL-07 e FINAL-08 aguardam a decisão documental T8.
+**Coverage:** 8 requisitos; FINAL-01 a FINAL-08 documentados e verificados pelo autor. T6–T8 aguardam verificação independente do fechamento.
 
 ## Success Criteria
 
 - [x] Núcleo T5 reproduzido numa cópia limpa sem dependências instaladas.
 - [x] Plano T7 acadêmico entregue com NO-GO explícito; execução empresarial continua bloqueada até autorização e dados necessários.
-- [ ] Decisão T8 documentada; nenhuma implementação de LLM implícita.
+- [x] Decisão T8 documentada: não adotar LLM agora; nenhuma implementação ou benchmark de LLM implícito.

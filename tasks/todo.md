@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6 documentação e reprodução do autor PASS, validação independente pendente; T7 plano acadêmico entregue com NO-GO para execução real. T1–T7 e T9–T11 concluídas; T8 permanece pendente. O piloto real está bloqueado por falta de dados e autorização. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6 documentação e reprodução do autor PASS, validação independente do fechamento pendente; T7 plano acadêmico entregue com NO-GO para execução real; T8 decisão documentada de não adotar LLM agora. T1–T8 e T9–T11 concluídas como entregáveis acadêmicos; T12 publicação final pendente de fresh verifier e gate. O piloto real está bloqueado por falta de dados e autorização. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -54,13 +54,13 @@
     - **Dependências:** nenhuma para a entrega acadêmica; execução empresarial continua bloqueada por levantamento, autorização e aprovação.
     - **Arquivos atualizados:** `docs/plano-piloto.md`, `.specs/features/conclusao-capstone/spec.md`.
 
-8. [ ] **T8 — Avaliar LLM opcionalmente**
-   - Só propor se evidência justificar comparação com regras; manter desativada por padrão.
-   - Comparar em benchmark comum com revisão humana e investigar falhas críticas de segurança.
-   - Definir limites de custo/latência, fallback, supervisão e desligamento; dados reais requerem T7 e autorização separada.
-   - **Verificação esperada:** decisão documentada de não avançar ou critérios acordados e verificados; ausência de falha observada não será tratada como prova de segurança.
-    - **Dependências:** T5; também T7 e autorização se houver dados reais.
-    - **Arquivos a criar/atualizar:** avaliação isolada a decidir; sem infraestrutura LLM aprovada.
+ 8. [x] **T8 — Decidir sobre avaliação opcional de LLM**
+    - Decisão desta entrega: não adotar nem implementar LLM agora; evidência disponível não justifica comparação com as regras.
+    - Nenhum benchmark, SDK, RAG ou custo de inferência foi executado ou medido.
+    - Reconsiderar somente com evidência autorizada, baseline, benchmark comum, revisão humana e gates de segurança.
+    - **Verificação:** [decisão documentada](../docs/decisao-llm.md); não implica adoção ou experimento.
+    - **Dependências:** decisão acadêmica concluída; qualquer comparação futura exige T7 e autorizações.
+    - **Arquivos atualizados:** `docs/decisao-llm.md`, `.specs/features/conclusao-capstone/spec.md`.
 
 9. [x] **T9 — Versionar e publicar documentação inicial**
    - Preparar somente os arquivos autorizados, excluindo material didático de origem e arquivos locais/segredos.
@@ -75,7 +75,12 @@
      - **Dependências:** validação independente e gate de estado aprovados.
      - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.
 
-11. [x] **T11 — Publicar T3 e T4 validadas**
+ 11. [x] **T11 — Publicar T3 e T4 validadas**
     - Publicar os commits locais pendentes de T3 e T4 por push normal para `main`, sem reescrever histórico.
-    - **Verificação:** validação independente PASS e gate de estado aprovado antes da publicação; push normal confirmado, `origin/main` igual ao SHA final local.
-    - **Dependências:** T3 e T4 validadas independentemente; autorização de publicação concedida para este release.
+     - **Verificação:** validação independente PASS e gate de estado aprovado antes da publicação; push normal confirmado, `origin/main` igual ao SHA final local.
+     - **Dependências:** T3 e T4 validadas independentemente; autorização de publicação concedida para este release.
+
+ 12. [ ] **T12 — Publicar fechamento acadêmico T5–T8**
+     - Aguardar fresh verifier PASS sobre o conjunto final e aprovação dos gates de estado.
+     - Publicar commits locais pendentes com push normal, sem reescrever histórico; confirmar o SHA remoto antes de marcar concluída.
+     - **Dependências:** verificação independente final e aprovação de publicação após QA.
