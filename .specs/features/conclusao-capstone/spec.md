@@ -63,19 +63,21 @@ A demonstração T2–T5 está implementada, mas uma pessoa externa ainda precis
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| FINAL-01 | P1 | Implemented | Verified (author) |
-| FINAL-02 | P1 | Implemented | Verified (author) |
-| FINAL-03 | P1 | Implemented | Verified (author) |
-| FINAL-04 | P1 | Implemented | Verified (author) |
-| FINAL-05 | P2 | Implemented | Verified (author) |
-| FINAL-06 | P2 | Implemented | Verified (author) |
-| FINAL-07 | P2 | Implemented | Verified (author) |
-| FINAL-08 | P2 | Implemented | Verified (author) |
+| FINAL-01 | P1 | Implemented | Verified (independent) |
+| FINAL-02 | P1 | Implemented | Verified (independent) |
+| FINAL-03 | P1 | Implemented | Verified (independent) |
+| FINAL-04 | P1 | Implemented | Verified (independent) |
+| FINAL-05 | P2 | Implemented | Verified (independent) |
+| FINAL-06 | P2 | Implemented | Verified (independent) |
+| FINAL-07 | P2 | Implemented | Verified (independent) |
+| FINAL-08 | P2 | Implemented | Verified (independent) |
 
-**Coverage:** 8 requisitos; FINAL-01 a FINAL-08 documentados e verificados pelo autor. T6–T8 aguardam verificação independente do fechamento.
+**Coverage:** 8/8 critérios verificados independentemente; evidências detalhadas em [`validation.md`](validation.md). Resultado limita-se à entrega acadêmica e à reprodução descrita, sem alegação de eficácia empresarial.
 
 ## Success Criteria
 
 - [x] Núcleo T5 reproduzido numa cópia limpa sem dependências instaladas.
 - [x] Plano T7 acadêmico entregue com NO-GO explícito; execução empresarial continua bloqueada até autorização e dados necessários.
 - [x] Decisão T8 documentada: não adotar LLM agora; nenhuma implementação ou benchmark de LLM implícito.
+
+**Estado de release:** QA independente PASS; publicação final T12 aguarda push normal e confirmação do SHA remoto.

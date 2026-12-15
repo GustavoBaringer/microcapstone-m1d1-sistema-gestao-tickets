@@ -16,6 +16,7 @@ O capstone demonstra fluxos determinísticos e avaliação headless para três t
 - [Validação independente T5](.specs/features/t5-avaliacao/validation.md) — 11/11 critérios e evidências de discriminação.
 - [Plano acadêmico T7](docs/plano-piloto.md) — piloto real NO-GO; gates e lacunas empresariais.
 - [Decisão T8 sobre LLM](docs/decisao-llm.md) — não adotar nem implementar LLM nesta entrega.
+- [Validação independente final T6–T8](.specs/features/conclusao-capstone/validation.md) — PASS, 8/8 critérios e evidências de reprodução.
 - [Especificação de conclusão](.specs/features/conclusao-capstone/spec.md).
 - [Plano](tasks/plan.md) e [checklist](tasks/todo.md) — tarefas e estado de publicação.
 - [Especificação T3 — fallback simulado](.specs/features/t3-fallback/spec.md).
@@ -27,7 +28,7 @@ O capstone demonstra fluxos determinísticos e avaliação headless para três t
 
 ## Estado
 
-**Entregáveis acadêmicos T1–T8 concluídos; produto empresarial não implementado.** T5 passou validação independente em 11/11 critérios. T6–T8 têm documentação e aguardam fresh verifier do conjunto final. T7 declara NO-GO para piloto real: não há baseline medido, empresa/plataforma confirmada, responsáveis nomeados ou autorização de dados. T8 decide não adotar LLM agora; nenhum benchmark de LLM foi executado. T2–T4 foram publicadas anteriormente; commits T5–T8 ainda aguardam gate final e publicação T12. A demonstração não comprova ROI, CSAT, redução de solicitações ou prontidão para produção.
+**Entregáveis acadêmicos T1–T8 concluídos; produto empresarial não implementado.** A validação independente final passou em 8/8 critérios. Na cópia isolada, CLI e 26 testes nativos passaram; resultados T5: 14/14 rotas, 10/10 fallbacks e 4/4 elegibilidades sobre 14 casos sintéticos curados. `npm ci`, `npm run verify`, testes browser e check do PDF de seis páginas A4 também passaram; o relatório registra que o download do headless shell excedeu o timeout, mas o Chromium principal compatível executou os testes browser. T7 é plano acadêmico; piloto real permanece NO-GO, sem coleta, integração, orçamento ou autorização empresarial. T8 decide não adotar LLM agora; nenhum benchmark de LLM foi executado. T12, publicação final autorizada, aguarda push normal e confirmação do SHA remoto. Nenhum resultado demonstra ROI, CSAT, redução de solicitações ou prontidão para produção.
 
 ## Reprodução rápida
 

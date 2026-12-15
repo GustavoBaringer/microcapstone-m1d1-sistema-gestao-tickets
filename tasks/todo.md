@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6 documentação e reprodução do autor PASS, validação independente do fechamento pendente; T7 plano acadêmico entregue com NO-GO para execução real; T8 decisão documentada de não adotar LLM agora. T1–T8 e T9–T11 concluídas como entregáveis acadêmicos; T12 publicação final pendente de fresh verifier e gate. O piloto real está bloqueado por falta de dados e autorização. Este arquivo é a fonte única de estado.
+**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6–T8 validadas independentemente em 8/8 critérios no fechamento final. T1–T8 e T9–T11 concluídas como entregáveis acadêmicos; T12 publicação final autorizada, QA aprovado, push e confirmação do SHA remoto pendentes. T7 é plano acadêmico; piloto real NO-GO, sem coleta, integração, orçamento ou autorização empresarial. T8 decidiu não adotar LLM; nenhum benchmark foi feito. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -43,14 +43,14 @@
    - Registrar pré-requisitos e passos de execução após stack definida.
    - Registrar como executar a verificação e interpretar seus limites.
    - Distinguir claramente funcionamento sintético de hipótese de negócio.
-    - **Verificação:** preflight do autor PASS numa cópia `git archive` sem `node_modules`: CLI, 26 testes nativos e comparação byte a byte da amostra passaram em Node 24.21.0/npm 11.19.0. Guia também documenta UI/browser opcional e PDF somente em cópia descartável. Verificação independente do guia pendente.
+     - **Verificação:** fresh verifier PASS: CLI, 26 testes nativos, comparação byte a byte, `npm ci`, `npm run verify`, browser e PDF de seis páginas A4 passaram na cópia isolada; limites do download do headless shell estão no [relatório](../.specs/features/conclusao-capstone/validation.md). Guia documenta UI/browser opcional e PDF somente em cópia descartável.
    - **Dependências:** T1 a T5.
      - **Arquivos atualizados:** `docs/reproducao.md`, `web/README.md` (setup), `.nvmrc`, `.specs/features/conclusao-capstone/spec.md`.
 
  7. [x] **T7 — Entregar plano acadêmico de piloto (execução empresarial NO-GO)**
     - O plano organiza requisitos, métricas e gates futuros; dados empresariais desconhecidos permanecem marcados como pendentes, sem responsáveis nomeados ou aprovação presumida.
     - O piloto real não foi executado nem autorizado. Não coletar dados nem iniciar integração sem as aprovações listadas no plano.
-    - **Verificação:** [plano acadêmico](../docs/plano-piloto.md) entregue; todas as lacunas e gates reais permanecem explícitos. Verificação independente do fechamento do capstone pendente.
+     - **Verificação:** plano acadêmico entregue; fresh verifier confirmou o contrato documental (FINAL-05/06). Todas as lacunas e gates reais permanecem explícitos; piloto real NO-GO.
     - **Dependências:** nenhuma para a entrega acadêmica; execução empresarial continua bloqueada por levantamento, autorização e aprovação.
     - **Arquivos atualizados:** `docs/plano-piloto.md`, `.specs/features/conclusao-capstone/spec.md`.
 
@@ -58,7 +58,7 @@
     - Decisão desta entrega: não adotar nem implementar LLM agora; evidência disponível não justifica comparação com as regras.
     - Nenhum benchmark, SDK, RAG ou custo de inferência foi executado ou medido.
     - Reconsiderar somente com evidência autorizada, baseline, benchmark comum, revisão humana e gates de segurança.
-    - **Verificação:** [decisão documentada](../docs/decisao-llm.md); não implica adoção ou experimento.
+     - **Verificação:** decisão documentada; fresh verifier confirmou FINAL-07/08. Não implica adoção ou experimento.
     - **Dependências:** decisão acadêmica concluída; qualquer comparação futura exige T7 e autorizações.
     - **Arquivos atualizados:** `docs/decisao-llm.md`, `.specs/features/conclusao-capstone/spec.md`.
 
@@ -81,6 +81,6 @@
      - **Dependências:** T3 e T4 validadas independentemente; autorização de publicação concedida para este release.
 
  12. [ ] **T12 — Publicar fechamento acadêmico T5–T8**
-     - Aguardar fresh verifier PASS sobre o conjunto final e aprovação dos gates de estado.
+     - Fresh verifier PASS (8/8 critérios) e gate de estado aprovados; falta somente publicar e confirmar o SHA remoto.
      - Publicar commits locais pendentes com push normal, sem reescrever histórico; confirmar o SHA remoto antes de marcar concluída.
      - **Dependências:** verificação independente final e aprovação de publicação após QA.
