@@ -2,7 +2,7 @@
 
 ## Estado e escopo
 
-O estado atual inclui T2 publicada, T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos; [relatório](../.specs/features/t3-fallback/validation.md)), T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos; [relatório](../.specs/features/t4-politicas/validation.md)) e T5 validada independentemente em 11/11 critérios ([relatório](../.specs/features/t5-avaliacao/validation.md)). O fresh verifier final passou em 8/8 critérios para T6–T8 ([relatório](../.specs/features/conclusao-capstone/validation.md)). T7 é plano acadêmico com NO-GO real; T8 decide não adotar LLM agora. A publicação final T12 permanece pendente de push e confirmação do SHA remoto. A demonstração acadêmica é local, determinística e sintética; não demonstra resultado empresarial.
+O estado atual inclui T2 publicada, T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos; [relatório](../.specs/features/t3-fallback/validation.md)), T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos; [relatório](../.specs/features/t4-politicas/validation.md)) e T5 validada independentemente em 11/11 critérios ([relatório](../.specs/features/t5-avaliacao/validation.md)). O fresh verifier final passou em 8/8 critérios para T6–T8 ([relatório](../.specs/features/conclusao-capstone/validation.md)). T7 é plano acadêmico com NO-GO real; T8 decide não adotar LLM agora. T12 foi publicada por push normal e o SHA remoto foi confirmado. A demonstração acadêmica é local, determinística e sintética; não demonstra resultado empresarial.
 
 O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). As tarefas pendentes descritas abaixo são futuras; descrevê-las aqui não significa execução. Não há estimativas de custo ou esforço enquanto faltam dados.
 
@@ -16,7 +16,7 @@ O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). 
 6. **T6 — Reprodutibilidade (verificada independentemente):** [`docs/reproducao.md`](../docs/reproducao.md) separa núcleo sem dependências, interface/browser opcional e PDF em cópia descartável. CLI, testes nativos, UI/browser e PDF passaram na cópia isolada; detalhes e limites no [relatório final](../.specs/features/conclusao-capstone/validation.md).
 7. **T7 — Plano acadêmico entregue; piloto real NO-GO:** [`docs/plano-piloto.md`](../docs/plano-piloto.md) explicita lacunas, métricas propostas, gates e condições de parada. Não houve levantamento, coleta, integração ou execução empresarial, nem orçamento ou autorização aprovados.
 8. **T8 — Decisão LLM entregue:** [`docs/decisao-llm.md`](../docs/decisao-llm.md) registra não adotar nem implementar LLM agora. Nenhum benchmark de LLM foi executado.
-9. **T12 — Publicação final autorizada, pendente de execução:** fresh verifier PASS e gate de estado aprovado; publicar os commits locais T5–T8 por push normal e confirmar SHA remoto antes de marcar concluída. T9–T11 são publicações anteriores.
+9. **T12 — Publicação final concluída:** fresh verifier PASS e gate de estado aprovado; commits locais T5–T8 publicados por push normal e SHA remoto confirmado. T9–T11 são publicações anteriores.
 
 ## Gates e riscos
 
@@ -24,10 +24,10 @@ O checklist canônico e o estado de cada tarefa estão em [`todo.md`](todo.md). 
 - Após **T6**, confirmar que a demo é reproduzível e que resultados estão rotulados como funcionais/sintéticos, sem alegações de ROI ou prontidão empresarial.
 - **T7** permanece NO-GO para execução real até baseline, métricas, autorização, canal, orçamento e responsáveis serem confirmados.
 - **T8** não avança para LLM sem evidência e benchmark comum contra regras, revisão humana e controles de segurança. Nenhum benchmark foi executado.
-- **T12** tem QA e autorização aprovados; permanece pendente até push normal confirmado e SHA remoto igual ao local.
+- **T12** foi publicada após QA e autorização; o SHA remoto foi confirmado igual ao local.
 
 Riscos iniciais: informações ou políticas desatualizadas; fallback inacessível; métricas que confundam resposta com resolução; exposição de dados; e extrapolação da demo para desempenho empresarial. A mitigação depende de revisão, versionamento, validação de rota, minimização de dados e gates acima.
 
 ## Artefatos futuros
 
-A implementação da demonstração T2–T5 está em `web/`: UI em `web/src/App.tsx`, catálogo e registro em `web/src/data/`, resolver em `web/src/lib/` e avaliador local em `web/scripts/`. T6–T8 passaram validação independente final; T3/T4 foram publicadas em `main` pela T11. Os commits T5–T8 aguardam push normal autorizado pela T12. A plataforma empresarial continua desconhecida, sem integração ou infraestrutura aprovada.
+A implementação da demonstração T2–T5 está em `web/`: UI em `web/src/App.tsx`, catálogo e registro em `web/src/data/`, resolver em `web/src/lib/` e avaliador local em `web/scripts/`. T6–T8 passaram validação independente final; T3/T4 foram publicadas em `main` pela T11 e o fechamento T5–T8 foi publicado pela T12. A plataforma empresarial continua desconhecida, sem integração ou infraestrutura aprovada.

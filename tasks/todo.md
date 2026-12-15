@@ -1,6 +1,6 @@
 # Checklist de execução
 
-**Estado:** T2 publicada; T3 validada independentemente (12/12 critérios; 3/3 mutantes mortos); T4 validada independentemente (23/23 critérios; 6/6 mutantes mortos); T5 validada independentemente (11/11 critérios); T6–T8 validadas independentemente em 8/8 critérios no fechamento final. T1–T8 e T9–T11 concluídas como entregáveis acadêmicos; T12 publicação final autorizada, QA aprovado, push e confirmação do SHA remoto pendentes. T7 é plano acadêmico; piloto real NO-GO, sem coleta, integração, orçamento ou autorização empresarial. T8 decidiu não adotar LLM; nenhum benchmark foi feito. Este arquivo é a fonte única de estado.
+**Estado:** T1–T8 concluídas como entregáveis acadêmicos; T2–T5 publicadas; validação independente final T6–T8 PASS em 8/8 critérios; T9–T12 publicadas, com SHA remoto confirmado. T7 é plano acadêmico; piloto real NO-GO, sem coleta, integração, orçamento ou autorização empresarial. T8 decidiu não adotar LLM; nenhum benchmark foi feito. Este arquivo é a fonte única de estado.
 
 1. [x] **T1 — Definir formato e stack**
    - Formato Web simples e stack React + TypeScript, Vite e Tailwind aprovados; políticas sintéticas em JSON, sem backend, banco ou LLM no MVP.
@@ -80,7 +80,7 @@
      - **Verificação:** validação independente PASS e gate de estado aprovado antes da publicação; push normal confirmado, `origin/main` igual ao SHA final local.
      - **Dependências:** T3 e T4 validadas independentemente; autorização de publicação concedida para este release.
 
- 12. [ ] **T12 — Publicar fechamento acadêmico T5–T8**
-     - Fresh verifier PASS (8/8 critérios) e gate de estado aprovados; falta somente publicar e confirmar o SHA remoto.
-     - Publicar commits locais pendentes com push normal, sem reescrever histórico; confirmar o SHA remoto antes de marcar concluída.
-     - **Dependências:** verificação independente final e aprovação de publicação após QA.
+ 12. [x] **T12 — Publicar fechamento acadêmico T5–T8**
+     - Fresh verifier PASS (8/8 critérios) e gate de estado aprovados.
+     - Commits T5–T8 publicados em `main` por push normal; fetch confirmou `origin/main` igual ao SHA local. Commit de registro desta confirmação também publicado.
+     - **Dependências:** verificação independente final e aprovação de publicação após QA; satisfeitas.

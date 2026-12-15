@@ -80,4 +80,4 @@ A demonstração T2–T5 está implementada, mas uma pessoa externa ainda precis
 - [x] Plano T7 acadêmico entregue com NO-GO explícito; execução empresarial continua bloqueada até autorização e dados necessários.
 - [x] Decisão T8 documentada: não adotar LLM agora; nenhuma implementação ou benchmark de LLM implícito.
 
-**Estado de release:** QA independente PASS; publicação final T12 aguarda push normal e confirmação do SHA remoto.
+**Estado de release:** QA independente PASS; publicação T12 concluída por push normal e SHA remoto confirmado.
