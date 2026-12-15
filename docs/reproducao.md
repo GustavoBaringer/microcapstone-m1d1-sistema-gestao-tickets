@@ -28,11 +28,16 @@ O comando não imprime nada quando os bytes coincidem e retorna código zero. `n
 
 ## 2. Interface e browser, opcionais
 
-Na raiz do repositório, para typecheck e build, instale as dependências exatas do lockfile. Se `nvm` estiver disponível, use o `.nvmrc` da raiz. Sem `nvm`, use seu gerenciador para disponibilizar Node.js 24:
+Se `nvm` estiver disponível, opcionalmente use o `.nvmrc` na raiz do repositório:
 
 ```sh
 nvm install
 nvm use
+```
+
+Com Node.js 24 disponível, instale as dependências exatas do lockfile e rode typecheck/build:
+
+```sh
 cd web
 npm ci
 npm run verify
@@ -47,7 +52,7 @@ npx --yes playwright@1.66.0 install chromium
 Obtenha o caminho compatível com a biblioteca bloqueada e use um diretório temporário para capturas:
 
 ```sh
-CHROMIUM_PATH="$(node -e 'import(\"playwright-core\").then(({chromium}) => process.stdout.write(chromium.executablePath()))')"
+CHROMIUM_PATH="$(node -e 'import("playwright-core").then(({chromium}) => process.stdout.write(chromium.executablePath()))')"
 export CHROMIUM_PATH
 export SHOTS_DIR=/tmp/opencode/t6-repro-shots
 ```

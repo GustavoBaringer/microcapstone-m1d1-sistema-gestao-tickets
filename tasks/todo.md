@@ -73,7 +73,7 @@
     - Com verificador independente PASS e gate de estado aprovados, criar o commit de entrega e fazer push normal para `main`, sem force push.
     - **Verificação:** gate de estado aprovado; push normal para `main` confirmado com SHA remoto igual ao commit local.
      - **Dependências:** validação independente e gate de estado aprovados.
-     - **Arquivos a publicar:** alterações autorizadas de T2; não incluir `.specs/features/t2-primeiro-fluxo/validation.md`.
+      - **Arquivos publicados:** alterações autorizadas de T2 e relatório independente aprovado; artefatos locais e segredos excluídos.
 
  11. [x] **T11 — Publicar T3 e T4 validadas**
     - Publicar os commits locais pendentes de T3 e T4 por push normal para `main`, sem reescrever histórico.
